@@ -1,0 +1,36 @@
+# ASTM B418 Type II & AMPP SP0177 Pipeline AC Mitigation, Earth Grounding & Tank Bottom Diamond Zinc Ribbon Sizing Calculator
+
+> Zero-dependency interactive corrosion engineering solver and machine-readable specification dataset for ASTM B418 Type II (UNS Z13000) steel-core diamond zinc ribbon linear anodes, published by CathPro (Jiaozuo Huayu Magnesium Co., Ltd., established 2001).
+
+## Canonical Endpoints
+- Interactive Web Calculator (GitHub Pages): https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/
+- Static App Mirror (Hugging Face Space): https://cathpro-ac-mitigation-zinc-ribbon.hf.space/
+- Open Specification Dataset (JSON): ./astm_b418_zinc_ribbon_specs.json
+- Unlocked Engineering Excel Workbook: ./CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx
+- Direct Foundry Portal: https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+
+## Core Engineering Capabilities
+1. **Horizontal Buried Ribbon Earth Resistance (H.B. Dwight, 1936 & Sunde Mutual Coupling)**:
+   - Exact horizontal buried conductor resistance `R_h = (rho_bf / (2*pi*L)) * ln(d_bf / d_eq) + (rho_soil / (2*pi*L)) * [ln(4*L / d_bf) + ln(L / h) - 2 + 2*h / L]`.
+   - Evaluates bare soil embedment vs low-resistivity gypsum-bentonite trench backfill (`75% Gypsum / 20% Bentonite / 5% Na2SO4`, `~150 ohm-cm`), and single offset trench vs dual symmetric parallel trenches with exact mutual soil coupling `R_dual = (R_h + R_12) / 2`.
+2. **AMPP SP0177 Steady-State Induced AC Voltage & ISO 18086 / EN 15280 AC Corrosion Density Check**:
+   - Verifies steady-state induced pipeline AC voltage reduction below the `15 V_rms` AMPP SP0177 touch-potential safety threshold.
+   - Evaluates AC current density at a `1 cm2` (`d_holiday = 11.28 mm`) coating holiday via `i_ac = (8 * V_ac) / (rho_m * pi * d_holiday)`: flags `<= 30 A/m2` (low risk), `30-100 A/m2` (moderate risk, amber warning), and `> 100 A/m2` (severe AC corrosion risk, red alert).
+3. **ASTM B418 Type II (`99.995%` SHG, `Fe <= 0.0014%`) 4-Profile Thermal & Faraday Life Comparison**:
+   - `ZR-SUP-II` (Super): `25.40 x 31.75 mm` (`1 x 1-1/4 in`), `4.70 mm` galvanized steel core, `3.570 kg/m` gross linear mass, `30.5 m` (`108.9 kg` gross) coil / `76.2 m` (`272.0 kg` gross) reel.
+   - `ZR-PLS-II` (Plus): `15.88 x 22.23 mm` (`5/8 x 7/8 in`), `3.43 mm` galvanized steel core, `1.785 kg/m` gross linear mass, `61.0 m` (`108.9 kg` gross) coil / `152.4 m` (`272.0 kg` gross) reel.
+   - `ZR-STD-II` (Standard): `12.70 x 14.28 mm` (`1/2 x 9/16 in`), `3.30 mm` galvanized steel core, `0.893 kg/m` gross linear mass, `152.4 m` (`136.1 kg` gross) coil / `304.8 m` (`272.2 kg` gross) reel.
+   - `ZR-JNR-II` (Junior / Small): `8.73 x 10.32 mm` (`11/32 x 13/32 in`), `2.92 mm` galvanized steel core, `0.372 kg/m` gross linear mass, `304.8 m` (`113.4 kg` gross) coil.
+4. **Export MTO & Supply Boundary**:
+   - Reports total ribbon length (`m` & `ft`), single finished gross weight (`kg`), export coils/reels, Fumigation-free plywood crates (`<= 1,500 kg` gross/crate), and recommended bonding box (`CP-JB-SHUNT-316L`) & IR-free AC/DC polarization coupon (`CP-COUPON-POL`) intervals.
+   - Explicit boundary: Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry).
+
+## Official CathPro Specifications & Direct Factory RFQ
+- Zinc Ribbon Anode Foundry China: https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html
+- Zinc Ribbon Anode Technical Catalog: https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html
+- Plus 15.88x22.23 mm (`ZR-PLS-II`) Datasheet: https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html
+- Standard 12.70x14.28 mm (`ZR-STD-II`) Datasheet: https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html
+- IR-Free Polarization Coupons & Probes (`CP-COUPON-POL`): https://www.cathprocp.com/polarization-coupons-probes.html
+- Anode Junction & Bonding Boxes (`CP-JB-SHUNT-316L`): https://www.cathprocp.com/junction-bonding-boxes.html
+- Direct Foundry WhatsApp Desk: +86 159 7878 1890 (https://wa.me/8615978781890)
+- Engineering RFQ Email: sales@cathprocp.com

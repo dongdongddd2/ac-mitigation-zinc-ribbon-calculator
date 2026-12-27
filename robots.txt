@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/sitemap.xml

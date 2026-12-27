@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ASTM B418 Type II Zinc Ribbon Anode &amp; AMPP SP0177 Pipeline AC Mitigation Sizing Calculator | CathPro</title>
+  <meta name="description" content="Interactive ASTM B418 Type II (99.995% SHG) diamond steel-core zinc ribbon linear anode sizing calculator for AC induced corrosion on cathodically protected pipelines, H.B. Dwight earth resistance, AMPP SP0177 15V mitigation, ISO 18086 holiday AC current density, anode bonding cables, and polarization coupons.">
+  <meta name="keywords" content="zinc ribbon anode, ac induced corrosion on cathodically protected pipelines, astm b418, astm b418 type 2, linear anode, anode bonding cable, polarization coupon, AMPP SP0177, NACE SP0177, ISO 18086, Dwight horizontal earth resistance">
+  <link rel="canonical" href="https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ASTM B418 Type II Diamond Zinc Ribbon &amp; AMPP SP0177 Pipeline AC Mitigation Calculator">
+  <meta property="og:description" content="Solve H.B. Dwight horizontal buried zinc ribbon resistance, AMPP SP0177 steady-state induced AC mitigation, ISO 18086 1 cm2 holiday AC current density, fault thermal stability, and export coil MTO.">
+  <meta property="og:url" content="https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ASTM B418 Type II & AMPP SP0177 Pipeline AC Mitigation Diamond Zinc Ribbon Sizing Calculator",
+        "applicationCategory": "EngineeringApplication",
+        "operatingSystem": "All (Zero-Dependency Web Browser)",
+        "url": "https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "H.B. Dwight (1936) horizontal buried zinc ribbon resistance to remote earth with gypsum-bentonite backfill and dual symmetric trench mutual coupling",
+          "AMPP SP0177 (NACE SP0177) 15 V_rms steady-state touch-potential mitigation verification",
+          "ISO 18086 / EN 15280 1 cm2 coating holiday AC current density evaluation (30 A/m2 moderate and 100 A/m2 severe thresholds)",
+          "ASTM B418 Type II (UNS Z13000, 99.995% SHG, Fe <= 0.0014%) 4-profile short-circuit thermal withstand and Faraday service life solver",
+          "Export coil, wooden reel, Fumigation-free plywood plywood crate (<= 1,500 kg gross), bonding box, and IR-free polarization coupon MTO generator"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)",
+          "url": "https://www.cathprocp.com",
+          "email": "sales@cathprocp.com",
+          "telephone": "+86 159 7878 1890"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is ASTM B418 Type II required instead of Type I for underground zinc ribbon anodes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ASTM B418 Type II (UNS Z13000) is co-extruded from 99.995% Special High Grade (SHG) zinc with iron strictly limited to Fe <= 0.0014% and zero added aluminum or cadmium. In underground soils, freshwater, and gypsum-bentonite trenches, ultra-low iron prevents intergranular corrosion films and carbonate passivation, keeping the linear anode active at -1.10 V vs Cu/CuSO4 across a 25 to 30 year design life."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AC induced corrosion on cathodically protected pipelines still occur when pipeline AC voltage is below 15 V_rms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. While AMPP SP0177 sets 15 V_rms as the steady-state personnel touch-safety limit on exposed appurtenances, ISO 18086 and EN 15280 evaluate AC current density at a 1 cm2 circular coating holiday using i_ac = (8 * V_ac) / (rho_m * pi * d_holiday). In low-resistivity soils below 2,000 ohm-cm, even 6 to 12 V_rms can drive i_ac above 30 A/m2 (moderate risk) or 100 A/m2 (severe AC corrosion risk), making 1 cm2 IR-free AC/DC polarization coupons essential."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is horizontal zinc ribbon anode resistance to remote earth calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Horizontal buried ribbon earth resistance is governed by H.B. Dwight (1936): R_h = (rho / (2 * pi * L)) * [ln(4 * L / d_eq) + ln(L / h) - 2 + 2 * h / L], enhanced when specified by a low-resistivity 75% gypsum / 20% bentonite / 5% sodium sulfate trench backfill envelope and Sunde mutual earth coupling for dual symmetric trenches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are zinc ribbon steel cores spliced to the anode bonding cable and solid-state DC decouplers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Approximately 50 to 75 mm of the diamond zinc jacket is stripped to expose the centralized galvanized steel core wire, which is joined to a 16 to 35 mm2 XLPE/HMWPE anode bonding cable and routed through a weatherproof IP66 bonding box and solid-state DC decoupler to the pipeline. Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-navy: #0f172a;
+      --bg-navy-elevated: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --border-strong: #64748b;
+      --border-card: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --brand-blue: #0369a1;
+      --brand-blue-hover: #075985;
+      --brand-blue-soft: #e0f2fe;
+      --brand-magenta: #be185d;
+      --wa-green: #15803d;
+      --wa-green-hover: #166534;
+      --wa-green-soft: #dcfce7;
+      --status-pass-bg: #ecfdf5;
+      --status-pass-border: #059669;
+      --status-pass-text: #065f46;
+      --status-warn-bg: #fffbeb;
+      --status-warn-border: #d97706;
+      --status-warn-text: #92400e;
+      --status-fail-bg: #fef2f2;
+      --status-fail-border: #dc2626;
+      --status-fail-text: #991b1b;
+      --focus-ring: #0284c7;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --target-min: 48px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-min: 52px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-wrap: break-word;
+    }
+
+    :where(h1, h2, h3) {
+      text-wrap: balance;
+      line-height: 1.25;
+      margin-block-start: 0;
+    }
+
+    :where(p, li) {
+      text-wrap: pretty;
+    }
+
+    :where(a, code, .break-anywhere) {
+      overflow-wrap: anywhere;
+    }
+
+    img, svg {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+
+    /* Top Brand & Technical Navigation Bar */
+    .site-header {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-elevated) 100%);
+      color: #f8fafc;
+      border-block-end: 3px solid var(--brand-blue);
+      padding-block: 1rem 1.25rem;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    .container {
+      max-inline-size: 1360px;
+      margin-inline: auto;
+      inline-size: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+      padding-block-end: 0.85rem;
+      border-block-end: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      min-inline-size: 0;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: var(--bg-navy);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      border-inline-start: 4px solid var(--brand-magenta);
+      text-decoration: none;
+      min-block-size: 40px;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      min-inline-size: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.85rem;
+      min-block-size: var(--target-min);
+      border-radius: var(--radius-control);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background 0.15s ease;
+    }
+
+    .top-link:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .top-link.wa-pill {
+      background: var(--wa-green);
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .top-link.wa-pill:hover {
+      background: var(--wa-green-hover);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .std-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .std-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-block-end: 0.5rem;
+    }
+
+    .hero-lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.96rem;
+      max-inline-size: 82ch;
+    }
+
+    /* Main Workspace Layout */
+    main.workspace {
+      padding-block: 1.25rem 2.5rem;
+      padding-inline: max(0.85rem, env(safe-area-inset-left, 0px)) max(0.85rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* Preset Bar */
+    .preset-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 1rem;
+      margin-block-end: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .preset-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.75rem;
+    }
+
+    .preset-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: 0.6rem;
+    }
+
+    .preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      min-block-size: var(--target-min);
+      padding: 0.65rem 0.85rem;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-control);
+      color: var(--text-primary);
+      font: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--brand-blue);
+      background: #f0f9ff;
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--brand-blue-soft);
+      border-color: var(--brand-blue);
+      box-shadow: inset 3px 0 0 var(--brand-blue);
+    }
+
+    .preset-btn-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    .preset-btn-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-block-start: 0.15rem;
+    }
+
+    /* Two-Column Engineering Grid on Desktop */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1040px) {
+      .calc-layout {
+        grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-card);
+      padding: 1.15rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      min-inline-size: 0;
+    }
+
+    .results-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-inline-size: 0;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-block-end: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    /* Form Controls per Modern Web Guidance */
+    fieldset {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 0.9rem;
+      margin: 0 0 1rem 0;
+      min-inline-size: 0;
+    }
+
+    legend {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--bg-navy);
+      padding-inline: 0.45rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      border-radius: 5px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      margin-block-end: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .field:last-child,
+    .field-grid .field {
+      margin-block-end: 0;
+    }
+
+    .field-grid + .field,
+    .field + .field-grid,
+    .field-grid + .field-grid {
+      margin-block-start: 0.85rem;
+    }
+
+    label.field-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    @media (min-width: 520px) {
+      .field-grid label.field-label {
+        min-block-size: 2.3rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        column-gap: 0.25rem;
+      }
+    }
+
+    .unit-tag {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      inline-size: 100%;
+      min-block-size: var(--target-min);
+      padding: 0.6rem 0.75rem;
+      font: inherit;
+      font-size: max(1rem, 16px);
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-control);
+    }
+
+    input:user-invalid,
+    input[aria-invalid="true"] {
+      border-color: var(--status-fail-border);
+      background-color: var(--status-fail-bg);
+    }
+
+    .hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .error-msg {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--status-fail-text);
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* Radio Selection Groups (2-5 options exposed directly) */
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr));
+      gap: 0.5rem;
+    }
+
+    .radio-group.profiles-4 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      min-block-size: var(--target-min);
+      padding: 0.6rem 0.7rem;
+      background: #ffffff;
+      border: 1.5px solid var(--border-card);
+      border-radius: var(--radius-control);
+      cursor: pointer;
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: var(--brand-blue);
+      background: #f0f9ff;
+      box-shadow: inset 0 0 0 1px var(--brand-blue);
+    }
+
+    .radio-option input[type="radio"] {
+      accent-color: var(--brand-blue);
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      margin-block-start: 0.15rem;
+      flex-shrink: 0;
+    }
+
+    .radio-text {
+      display: flex;
+      flex-direction: column;
+      min-inline-size: 0;
+      font-size: 0.86rem;
+    }
+
+    .radio-title {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .radio-sub {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-block-start: 0.5rem;
+    }
+
+    .btn-primary {
+      flex: 1 1 200px;
+      min-block-size: var(--target-min);
+      padding: 0.7rem 1rem;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--brand-blue);
+      border: none;
+      border-radius: var(--radius-control);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-blue-hover);
+    }
+
+    .btn-secondary {
+      min-block-size: var(--target-min);
+      padding: 0.7rem 0.95rem;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-control);
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Compliance Banners & KPI Strip */
+    .compliance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.75rem;
+      margin-block-end: 1rem;
+    }
+
+    .status-banner {
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      border-inline-start: 5px solid var(--status-pass-border);
+      background: var(--status-pass-bg);
+      color: var(--status-pass-text);
+      border-top: 1px solid rgba(5, 150, 105, 0.25);
+      border-right: 1px solid rgba(5, 150, 105, 0.25);
+      border-bottom: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .status-banner.warn {
+      border-inline-start-color: var(--status-warn-border);
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border-top-color: rgba(217, 119, 6, 0.3);
+      border-right-color: rgba(217, 119, 6, 0.3);
+      border-bottom-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .status-banner.fail {
+      border-inline-start-color: var(--status-fail-border);
+      background: var(--status-fail-bg);
+      color: var(--status-fail-text);
+      border-top-color: rgba(220, 38, 38, 0.3);
+      border-right-color: rgba(220, 38, 38, 0.3);
+      border-bottom-color: rgba(220, 38, 38, 0.3);
+    }
+
+    .status-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+      margin-block-end: 0.2rem;
+    }
+
+    .status-headline {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: block;
+      margin-block-end: 0.2rem;
+    }
+
+    .status-detail {
+      font-size: 0.82rem;
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-card);
+      border-radius: 10px;
+      padding: 0.8rem 0.9rem;
+      min-inline-size: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: block;
+      margin-block-end: 0.25rem;
+    }
+
+    .kpi-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--bg-navy);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      display: block;
+      margin-block-start: 0.2rem;
+    }
+
+    /* High-Conversion Direct Factory Action Panel */
+    .cta-panel {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius-card);
+      padding: 1.2rem;
+      border: 1px solid #334155;
+    }
+
+    .cta-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-block-end: 0.65rem;
+    }
+
+    .cta-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    .cta-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .cta-summary-line {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      color: #e2e8f0;
+      margin-block-end: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 0.65rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: var(--target-min);
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radius-control);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .cta-btn.wa-main {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #4ade80;
+      grid-column: 1 / -1;
+      font-size: 1rem;
+    }
+
+    .cta-btn.wa-main:hover {
+      background: #15803d;
+    }
+
+    .cta-btn.mail-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .cta-btn.mail-btn:hover {
+      background: #0369a1;
+    }
+
+    .cta-btn.xlsx-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-btn.xlsx-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .cta-btn.util-btn {
+      background: rgba(15, 23, 42, 0.7);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .cta-btn.util-btn:hover {
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    .verified-links-bar {
+      border-block-start: 1px solid rgba(148, 163, 184, 0.25);
+      padding-block-start: 0.8rem;
+    }
+
+    .verified-links-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-block-end: 0.5rem;
+      display: block;
+    }
+
+    .verified-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+      gap: 0.45rem;
+    }
+
+    .verified-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #bae6fd;
+      background: rgba(2, 132, 199, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .verified-link:hover {
+      background: rgba(2, 132, 199, 0.28);
+      color: #ffffff;
+    }
+
+    /* SVG Cross-Section Container */
+    .svg-frame {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 0.65rem;
+      border: 1px solid #334155;
+    }
+
+    .svg-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-block-start: 0.55rem;
+      margin-block-end: 0;
+    }
+
+    /* Responsive Stacked Data Tables (<640px) per Modern Web Guidance */
+    .table-wrapper {
+      container-type: inline-size;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border-card);
+    }
+
+    table.eng-table {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.86rem;
+      font-variant-numeric: tabular-nums;
+      background: #ffffff;
+    }
+
+    table.eng-table caption {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-block-end: 1px solid var(--border-card);
+    }
+
+    table.eng-table thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-block-end: 1.5px solid var(--border-card);
+    }
+
+    table.eng-table tbody th,
+    table.eng-table tbody td {
+      padding: 0.65rem 0.75rem;
+      border-block-end: 1px solid var(--border-soft);
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    table.eng-table tbody th {
+      font-weight: 700;
+      color: var(--bg-navy);
+      background: #ffffff;
+    }
+
+    table.eng-table tbody tr.selected-row th,
+    table.eng-table tbody tr.selected-row td {
+      background: #f0f9ff;
+    }
+
+    table.eng-table tbody tr:last-child th,
+    table.eng-table tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    .badge-pass,
+    .badge-warn,
+    .badge-fail,
+    .badge-active {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .badge-pass {
+      background: var(--status-pass-bg);
+      color: var(--status-pass-text);
+      border: 1px solid var(--status-pass-border);
+    }
+
+    .badge-warn {
+      background: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border: 1px solid var(--status-warn-border);
+    }
+
+    .badge-fail {
+      background: var(--status-fail-bg);
+      color: var(--status-fail-text);
+      border: 1px solid var(--status-fail-border);
+    }
+
+    .badge-active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      margin-inline-start: 0.35rem;
+    }
+
+    /* Stacked Table Transformation at <640px (Container Query + Viewport Fallback) */
+    @container (inline-size < 640px) {
+      table.eng-table,
+      table.eng-table thead,
+      table.eng-table tbody,
+      table.eng-table tr,
+      table.eng-table th,
+      table.eng-table td {
+        display: block;
+        inline-size: 100%;
+      }
+
+      table.eng-table thead {
+        display: none;
+      }
+
+      table.eng-table tbody tr {
+        border-block-end: 2px solid var(--border-card);
+        padding-block: 0.35rem;
+      }
+
+      table.eng-table tbody th {
+        background: #f1f5f9;
+        border-block-end: 1px solid var(--border-card);
+        padding: 0.6rem 0.8rem;
+      }
+
+      table.eng-table tbody tr.selected-row th {
+        background: var(--brand-blue-soft);
+      }
+
+      table.eng-table tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.35rem 0.75rem;
+        padding: 0.48rem 0.8rem;
+      }
+
+      table.eng-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .table-wrapper {
+        border: none;
+        overflow-x: visible;
+      }
+
+      table.eng-table,
+      table.eng-table caption,
+      table.eng-table thead,
+      table.eng-table tbody,
+      table.eng-table tr,
+      table.eng-table th,
+      table.eng-table td {
+        display: block;
+        inline-size: 100%;
+      }
+
+      table.eng-table caption {
+        border: 1px solid var(--border-card);
+        border-radius: 8px;
+        margin-block-end: 0.65rem;
+      }
+
+      table.eng-table thead {
+        display: none;
+      }
+
+      table.eng-table tbody tr {
+        border: 1px solid var(--border-card);
+        border-radius: 8px;
+        margin-block-end: 0.75rem;
+        overflow: hidden;
+        background: #ffffff;
+      }
+
+      table.eng-table tbody th {
+        background: #f1f5f9;
+        border-block-end: 1px solid var(--border-card);
+        padding: 0.6rem 0.8rem;
+      }
+
+      table.eng-table tbody tr.selected-row th {
+        background: var(--brand-blue-soft);
+      }
+
+      table.eng-table tbody td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.35rem 0.75rem;
+        padding: 0.48rem 0.8rem;
+      }
+
+      table.eng-table tbody td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Engineering Equations, Supply Boundary & FAQ Reference */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+      gap: 1rem;
+      margin-block-start: 1.25rem;
+    }
+
+    .formula-box {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-card);
+      border-inline-start: 4px solid var(--brand-blue);
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      margin-block: 0.55rem;
+      color: var(--bg-navy);
+      overflow-wrap: anywhere;
+    }
+
+    .boundary-callout {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-inline-start: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+      color: #78350f;
+      margin-block-start: 0.85rem;
+    }
+
+    details.faq-item {
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      margin-block-end: 0.6rem;
+      padding: 0.2rem 0.85rem;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-block-size: var(--target-min);
+      display: flex;
+      align-items: center;
+      color: var(--bg-navy);
+    }
+
+    details.faq-item p {
+      margin-block: 0 0.85rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .site-footer {
+      background: var(--bg-navy);
+      color: #cbd5e1;
+      padding-block: 1.5rem;
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+      font-size: 0.84rem;
+      border-block-start: 1px solid #334155;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-inner a {
+      color: #7dd3fc;
+    }
+
+    /* Clean Print Stylesheet (@media print) */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10.5pt;
+      }
+      .site-header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-block-end: 2px solid #000000;
+        padding-block: 0.4rem;
+      }
+      .hero-title, .brand-sub, .hero-lead {
+        color: #000000 !important;
+      }
+      .topbar-actions, .preset-panel, .form-submit-row, .cta-buttons {
+        display: none !important;
+      }
+      .calc-layout {
+        display: block;
+      }
+      .card, .cta-panel {
+        box-shadow: none;
+        border: 1px solid #94a3b8;
+        break-inside: avoid;
+        margin-block-end: 0.8rem;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .cta-title, .cta-summary-line, .verified-link {
+        color: #000000 !important;
+        background: #f8fafc !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="topbar">
+        <div class="brand-lockup">
+          <a class="brand-badge" href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html">CathPro</a>
+          <span class="brand-sub">Jiaozuo Huayu Magnesium Co., Ltd. | Direct Extrusion &amp; Anode Foundry (Est. 2001)</span>
+        </div>
+        <nav class="topbar-actions" aria-label="Direct engineering resources">
+          <a class="top-link" href="./astm_b418_zinc_ribbon_specs.json">Open JSON Specs</a>
+          <a class="top-link" href="./CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx" download>Unlocked .XLSX</a>
+          <a class="top-link wa-pill" id="header-wa-link" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20ZR-PLS-II%20(15.88x22.23mm)%20x%203200%20m%20(5712%20kg%20gross)%20ASTM%20B418%20Type%20II%20Zinc%20Ribbon." target="_blank" rel="noopener">WhatsApp Foundry: +86 159 7878 1890</a>
+        </nav>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <div class="std-pills" aria-label="Governing engineering standards">
+            <span class="std-pill">ASTM B418 Type II (UNS Z13000)</span>
+            <span class="std-pill">AMPP SP0177 / NACE SP0177</span>
+            <span class="std-pill">ISO 18086 / EN 15280</span>
+            <span class="std-pill">H.B. Dwight (1936)</span>
+          </div>
+          <h1 class="hero-title">Pipeline AC Mitigation, Earth Grounding &amp; Tank Bottom Diamond Steel-Core Zinc Ribbon Sizing Calculator</h1>
+          <p class="hero-lead">Zero-dependency corrosion engineering solver for <strong>zinc ribbon anode</strong> trenches mitigating <strong>AC induced corrosion on cathodically protected pipelines</strong>, substation earthing mats, and AST tank bottoms using high-purity <strong>ASTM B418 Type II</strong> (<code>99.995%</code> SHG Zn, <code>Fe &lt;= 0.0014%</code>) continuous <strong>linear anode</strong> profiles, <strong>anode bonding cable</strong> shunts, and IR-free <strong>polarization coupon</strong> test stations.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="container">
+      <!-- Engineering Scenario Presets -->
+      <section class="preset-panel" aria-labelledby="preset-heading">
+        <div class="preset-header">
+          <h2 id="preset-heading" class="preset-label" style="margin:0;">Engineering Corridor &amp; Grounding Presets</h2>
+          <span class="hint" id="active-preset-note">Active scenario: 110-500 kV HVAC Parallel Transmission Corridor</span>
+        </div>
+        <div class="preset-grid" role="group" aria-label="Load engineering scenario preset">
+          <button type="button" class="preset-btn" data-preset="hvac" aria-pressed="true">
+            <span class="preset-btn-title">110-500 kV HVAC Parallel Corridor</span>
+            <span class="preset-btn-meta">3,200 m | 1,800 ohm-cm | 28 V to &lt;15 V | ZR-PLS-II</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="substation" aria-pressed="false">
+            <span class="preset-btn-title">Substation / Valve Yard Grounding Mat</span>
+            <span class="preset-btn-meta">450 m Grid | 4,500 ohm-cm + Backfill | 12 kA Fault | ZR-SUP-II</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="railroad" aria-pressed="false">
+            <span class="preset-btn-title">Railroad AC/DC Interference Corridor</span>
+            <span class="preset-btn-meta">5,400 m Dual Trench | 3,200 ohm-cm | 42 V Induced | ZR-PLS-II</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="tank" aria-pressed="false">
+            <span class="preset-btn-title">Aboveground Tank Bottom Ribbon Grid</span>
+            <span class="preset-btn-meta">1,200 m Sand-Pad Galvanic CP | 25 yr Life | ZR-STD-II</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="calc-layout">
+        <!-- LEFT COLUMN: Accessible Engineering Input Form -->
+        <section class="card" aria-labelledby="form-section-title">
+          <h2 id="form-section-title" class="section-title">
+            <span>1. Corridor &amp; Linear Anode Design Inputs</span>
+            <span class="section-tag">SI / US Customary</span>
+          </h2>
+
+          <form id="ac-mitigation-form" action="#results-panel" method="GET" novalidate>
+            <div id="form-error-summary" class="error-msg" role="alert" aria-live="assertive" style="margin-block-end:0.75rem;"></div>
+
+            <fieldset>
+              <legend>A. Trench Geometry &amp; Soil / Backfill Environment</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="corridorLength">Corridor / Grid Length <span class="unit-tag">(m)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="corridorLength" name="corridor_length_m" value="3200" min="10" max="250000" step="10" inputmode="decimal" required aria-describedby="corridorLength-hint">
+                  <span id="corridorLength-hint" class="hint">Parallel exposure or total tank grid span (10-250,000 m).</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="soilResistivity">Soil / Sand Resistivity &rho; <span class="unit-tag">(ohm-cm)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="soilResistivity" name="soil_resistivity_ohm_cm" value="1800" min="50" max="200000" step="50" inputmode="decimal" required aria-describedby="soilResistivity-hint">
+                  <span id="soilResistivity-hint" class="hint">Native trench soil resistivity at pipe depth.</span>
+                </div>
+              </div>
+
+              <div class="field" style="margin-block-start:0.85rem;">
+                <span class="field-label" id="trenchCount-label">Parallel Ribbon Trench Configuration</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="trenchCount-label">
+                  <label class="radio-option" for="trenchSingle">
+                    <input type="radio" id="trenchSingle" name="trench_count" value="1" checked>
+                    <span class="radio-text">
+                      <span class="radio-title">Single Offset Trench (1&times;)</span>
+                      <span class="radio-sub">1 ribbon parallel to pipe</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" for="trenchDual">
+                    <input type="radio" id="trenchDual" name="trench_count" value="2">
+                    <span class="radio-text">
+                      <span class="radio-title">Dual Symmetric (2&times;)</span>
+                      <span class="radio-sub">Both sides + mutual coupling</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-grid" style="margin-block-start:0.85rem;">
+                <div class="field">
+                  <label class="field-label" for="burialDepth">Ribbon Burial Depth h <span class="unit-tag">(m)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="burialDepth" name="burial_depth_m" value="1.20" min="0.20" max="10.0" step="0.05" inputmode="decimal" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="trenchSeparation">Dual Trench Spacing S <span class="unit-tag">(m)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="trenchSeparation" name="trench_separation_m" value="2.20" min="0.50" max="20.0" step="0.10" inputmode="decimal" required>
+                </div>
+              </div>
+
+              <div class="field" style="margin-block-start:0.85rem;">
+                <label class="field-label" for="backfillMode">Gypsum-Bentonite Trench Backfill Enhancement</label>
+                <select id="backfillMode" name="backfill_mode">
+                  <option value="bare" selected>Bare Ribbon in Native Soil (No Chemical Backfill)</option>
+                  <option value="gb150">75/20/5 Gypsum-Bentonite Envelope (150 mm Dia, ~150 ohm-cm)</option>
+                  <option value="gb200">Heavy 75/20/5 Gypsum-Bentonite Trench (200 mm Dia, ~120 ohm-cm)</option>
+                </select>
+                <span class="hint">Low-resistivity 75% gypsum / 20% bentonite / 5% Na2SO4 retains moisture and lowers radial constriction resistance.</span>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>B. AMPP SP0177 Induced AC, Fault &amp; Coating Parameters</legend>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="vacInit">Unmitigated V_ac,init <span class="unit-tag">(V_rms)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="vacInit" name="vac_init_v" value="28.0" min="0.5" max="300.0" step="0.5" inputmode="decimal" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="vacTarget">Target Mitigated V_target <span class="unit-tag">(V_rms)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="vacTarget" name="vac_target_v" value="10.0" min="1.0" max="15.0" step="0.5" inputmode="decimal" required aria-describedby="vacTarget-hint">
+                  <span id="vacTarget-hint" class="hint">AMPP SP0177 max steady-state limit: 15.0 V_rms.</span>
+                </div>
+              </div>
+
+              <div class="field-grid" style="margin-block-start:0.85rem;">
+                <div class="field">
+                  <label class="field-label" for="pipeOd">Pipeline Outer Dia OD <span class="unit-tag">(mm)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="pipeOd" name="pipe_od_mm" value="762" min="50" max="3000" step="1" inputmode="numeric" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="coatingRes">Coating Resistance R_c <span class="unit-tag">(ohm-m&sup2;)</span></label>
+                  <select id="coatingRes" name="coating_res_ohm_m2">
+                    <option value="50000">New 3LPE / 3LPP High-Impedance (50,000 ohm-m&sup2;)</option>
+                    <option value="25000" selected>In-Service 3LPE / Dual-Layer FBE (25,000 ohm-m&sup2;)</option>
+                    <option value="10000">Standard FBE / Aged Polyolefin (10,000 ohm-m&sup2;)</option>
+                    <option value="2500">Aged Coal-Tar / Tape or Tank Sand-Pad (2,500 ohm-m&sup2;)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid" style="margin-block-start:0.85rem;">
+                <div class="field">
+                  <label class="field-label" for="faultCurrent">HVAC Fault Current I_sc <span class="unit-tag">(kA_rms)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="faultCurrent" name="fault_current_ka" value="4.5" min="0.1" max="60.0" step="0.1" inputmode="decimal" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="faultDuration">Fault Clearing Time t_f <span class="unit-tag">(s)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="faultDuration" name="fault_duration_s" value="0.50" min="0.05" max="3.00" step="0.05" inputmode="decimal" required>
+                </div>
+              </div>
+
+              <div class="field-grid" style="margin-block-start:0.85rem;">
+                <div class="field">
+                  <label class="field-label" for="operatingMode">DC Bonding / Decoupler Circuit Mode</label>
+                  <select id="operatingMode" name="operating_mode">
+                    <option value="decoupled" selected>DC-Decoupled AC Mitigation ( via Solid-State DC Decoupler)</option>
+                    <option value="galvanic">Direct Galvanic CP + AC Grounding (No DC Decoupler)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="designLife">Target Design Life <span class="unit-tag">(years)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="designLife" name="design_life_yr" value="30" min="5" max="60" step="1" inputmode="numeric" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>C. ASTM B418 Type II Diamond Profile &amp; Export Packaging</legend>
+
+              <div class="field">
+                <span class="field-label" id="profile-group-label">Select Steel-Core Diamond Zinc Ribbon Profile (99.995% SHG, Fe &lt;= 0.0014%)</span>
+                <div class="radio-group profiles-4" role="radiogroup" aria-labelledby="profile-group-label">
+                  <label class="radio-option" for="profSup">
+                    <input type="radio" id="profSup" name="profile_code" value="ZR-SUP-II">
+                    <span class="radio-text">
+                      <span class="radio-title">Super (ZR-SUP-II) | 25.40 &times; 31.75 mm (1 &times; 1-1/4 in)</span>
+                      <span class="radio-sub">4.70 mm steel core | 3.570 kg/m gross linear mass | 2,640 Ah/m</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" for="profPls">
+                    <input type="radio" id="profPls" name="profile_code" value="ZR-PLS-II" checked>
+                    <span class="radio-text">
+                      <span class="radio-title">Plus (ZR-PLS-II) | 15.88 &times; 22.23 mm (5/8 &times; 7/8 in)</span>
+                      <span class="radio-sub">3.43 mm steel core | 1.785 kg/m gross linear mass | 1,320 Ah/m</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" for="profStd">
+                    <input type="radio" id="profStd" name="profile_code" value="ZR-STD-II">
+                    <span class="radio-text">
+                      <span class="radio-title">Standard (ZR-STD-II) | 12.70 &times; 14.28 mm (1/2 &times; 9/16 in)</span>
+                      <span class="radio-sub">3.30 mm steel core | 0.893 kg/m gross linear mass | 660 Ah/m</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" for="profJnr">
+                    <input type="radio" id="profJnr" name="profile_code" value="ZR-JNR-II">
+                    <span class="radio-text">
+                      <span class="radio-title">Junior / Small (ZR-JNR-II) | 8.73 &times; 10.32 mm (11/32 &times; 13/32 in)</span>
+                      <span class="radio-sub">2.92 mm steel core | 0.372 kg/m gross linear mass | 280 Ah/m</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field" style="margin-block-start:0.85rem;">
+                <span class="field-label" id="packMode-label">Export Spooling Format (Fumigation-free plywood Crates &lt;= 1,500 kg Gross)</span>
+                <div class="radio-group" role="radiogroup" aria-labelledby="packMode-label">
+                  <label class="radio-option" for="packReel">
+                    <input type="radio" id="packReel" name="pack_mode" value="reel" checked>
+                    <span class="radio-text">
+                      <span class="radio-title">Heavy Wooden Reels</span>
+                      <span class="radio-sub">76.2-304.8 m/reel (~272 kg)</span>
+                    </span>
+                  </label>
+                  <label class="radio-option" for="packCoil">
+                    <input type="radio" id="packCoil" name="pack_mode" value="coil">
+                    <span class="radio-text">
+                      <span class="radio-title">Standard Export Coils</span>
+                      <span class="radio-sub">30.5-304.8 m/coil (~109-136 kg)</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-grid" style="margin-block-start:0.85rem;">
+                <div class="field">
+                  <label class="field-label" for="bondInterval">Bonding / Decoupler Spacing <span class="unit-tag">(m)</span> <span aria-hidden="true">*</span></label>
+                  <input type="number" id="bondInterval" name="bond_interval_m" value="300" min="50" max="2000" step="25" inputmode="numeric" required>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="destPort">Destination Port / Trade Terms</label>
+                  <input type="text" id="destPort" name="destination_port" value="CIF Houston / FOB Qingdao" maxlength="80" autocorrect="off" spellcheck="false" enterkeyhint="done">
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn-primary">Recalculate &amp; Verify Compliance</button>
+              <button type="button" class="btn-secondary" id="reset-default-btn">Reset Baseline</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RIGHT COLUMN: Live Engineering Verification, SVG Schematic, Tables & Direct RFQ CTA -->
+        <div class="results-stack" id="results-panel" role="region" aria-live="polite" aria-label="Calculated engineering sizing results">
+
+          <!-- 2A. Compliance Status & Primary Engineering Readouts -->
+          <section class="card" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="section-title">
+              <span>2. AMPP SP0177, Dwight Earth Resistance &amp; ISO 18086 Verification</span>
+              <span class="section-tag" id="selected-sku-badge">ZR-PLS-II (1.785 kg/m)</span>
+            </h2>
+
+            <div class="compliance-grid">
+              <div class="status-banner" id="sp0177-banner">
+                <span class="status-kicker">AMPP SP0177 Steady-State Touch Safety (&lt;= 15.0 V_rms)</span>
+                <span class="status-headline" id="sp0177-headline">PASS: 28.0 V &rarr; 5.9 V_rms</span>
+                <p class="status-detail" id="sp0177-detail">Below 15.0 V_rms safety limit and 10.0 V_rms project target across 3,200 m corridor.</p>
+              </div>
+
+              <div class="status-banner warn" id="iso18086-banner">
+                <span class="status-kicker">ISO 18086 / EN 15280 1 cm&sup2; Holiday AC Current Density</span>
+                <span class="status-headline" id="iso18086-headline">MODERATE RISK: i_ac = 73.9 A/m&sup2;</span>
+                <p class="status-detail" id="iso18086-detail">30 &lt; i_ac &lt;= 100 A/m&sup2; (reduced from 351.1 A/m&sup2; unmitigated). Deploy 1 cm&sup2; IR-free AC/DC polarization coupons.</p>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-tile">
+                <span class="kpi-label">Corridor Dwight Earth R_h</span>
+                <span class="kpi-value" id="kpi-rh">0.0173 &Omega;</span>
+                <span class="kpi-sub" id="kpi-rh-sub">0.156 &Omega; per 300 m bond zone</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Total Zinc Ribbon Length</span>
+                <span class="kpi-value" id="kpi-length">3,200 m</span>
+                <span class="kpi-sub" id="kpi-length-ft">10,499 ft (1&times; parallel trench)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Total Shipment Gross Weight</span>
+                <span class="kpi-value" id="kpi-weight">5,712.0 kg</span>
+                <span class="kpi-sub" id="kpi-weight-sub">1.785 kg/m gross linear mass</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Export Reels &amp; Plywood Crates</span>
+                <span class="kpi-value" id="kpi-spools">21 Reels</span>
+                <span class="kpi-sub" id="kpi-crates">5 Fumigation-free plywood crates (&lt;= 1,500 kg/crate)</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Steady-State AC Drainage</span>
+                <span class="kpi-value" id="kpi-iac-drain">18.4 A_rms</span>
+                <span class="kpi-sub" id="kpi-linear-load">5.75 mA_ac/m linear load</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Bonding &amp; Coupon Stations</span>
+                <span class="kpi-value" id="kpi-stations">12 Bond / 6 Coupon</span>
+                <span class="kpi-sub" id="kpi-stations-sub">300 m bond / 600 m coupon interval</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2B. Dynamic SVG Cross-Section & HVAC Corridor Trench Diagram -->
+          <section class="card" aria-labelledby="svg-heading">
+            <h2 id="svg-heading" class="section-title">
+              <span>3. Live HVAC Corridor Trench, Bonding Box &amp; Polarization Coupon Schematic</span>
+              <span class="section-tag" id="svg-mode-tag">Single Offset Trench | Bare Native Soil</span>
+            </h2>
+
+            <div class="svg-frame">
+              <svg id="corridor-svg" viewBox="0 0 860 415" width="860" height="415" role="img" aria-labelledby="svg-title svg-desc">
+                <title id="svg-title">Pipeline AC Mitigation Zinc Ribbon Trench &amp; Monitoring Station Cross-Section</title>
+                <desc id="svg-desc">Engineering cross-section illustrating overhead HVAC transmission phase conductors, buried coated steel pipeline, parallel ASTM B418 Type II diamond steel-core zinc ribbon trench, gypsum-bentonite backfill envelope, IP66 bonding box with EPC DC decoupler, and IR-free AC/DC polarization coupon test post.</desc>
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="100%" stop-color="#1e293b"/>
+                  </linearGradient>
+                  <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#292524"/>
+                    <stop offset="100%" stop-color="#1c1917"/>
+                  </linearGradient>
+                  <pattern id="backfillHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="8" height="8" fill="#064e3b" fill-opacity="0.55"/>
+                    <line x1="0" y1="0" x2="0" y2="8" stroke="#34d399" stroke-width="1.4" stroke-opacity="0.65"/>
+                  </pattern>
+                </defs>
+
+                <!-- Sky / Aboveground Zone -->
+                <rect x="0" y="0" width="860" height="165" fill="url(#skyGrad)"/>
+                <!-- Soil Subsurface Zone -->
+                <rect x="0" y="165" width="860" height="210" fill="url(#soilGrad)"/>
+                <!-- Grade Line -->
+                <line x1="0" y1="165" x2="860" y2="165" stroke="#64748b" stroke-width="2.5"/>
+                <text x="14" y="181" fill="#94a3b8" font-size="10.5" font-family="monospace">GRADE (0.00 m)</text>
+
+                <!-- Overhead HVAC Tower / Tank Indicator (Left Upper) -->
+                <g id="svg-hvac-group">
+                  <polygon points="88,155 112,34 136,155" fill="none" stroke="#64748b" stroke-width="2"/>
+                  <line x1="72" y1="58" x2="152" y2="58" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="65" y1="84" x2="159" y2="84" stroke="#94a3b8" stroke-width="2"/>
+                  <line x1="96" y1="115" x2="128" y2="115" stroke="#64748b" stroke-width="1.5"/>
+                  <circle cx="72" cy="64" r="3.5" fill="#38bdf8"/>
+                  <circle cx="152" cy="64" r="3.5" fill="#38bdf8"/>
+                  <circle cx="65" cy="90" r="3.5" fill="#38bdf8"/>
+                  <circle cx="159" cy="90" r="3.5" fill="#38bdf8"/>
+                  <!-- Magnetic induction flux waves -->
+                  <path d="M 155 96 Q 235 145 298 228" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,4"/>
+                  <text id="svg-source-label" x="30" y="24" fill="#7dd3fc" font-size="11.5" font-weight="bold" font-family="sans-serif">110-500 kV HVAC Electromagnetic Coupling</text>
+                </g>
+
+                <!-- Aboveground Bonding / Shunt Box + EPC Solid-State DC Decoupler (Center-Left) -->
+                <g id="svg-bonding-station">
+                  <rect x="276" y="104" width="12" height="61" fill="#94a3b8"/>
+                  <rect x="242" y="64" width="92" height="46" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="288" y="81" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold" font-family="sans-serif">BONDING BOX</text>
+                  <text x="288" y="94" text-anchor="middle" fill="#7dd3fc" font-size="9.5" font-family="monospace">CP-JB-SHUNT-316L</text>
+                  <text id="svg-decoupler-tag" x="288" y="105" text-anchor="middle" fill="#fde047" font-size="8.5" font-family="monospace">+ EPC DC Decoupler</text>
+                </g>
+
+                <!-- Aboveground IR-Free AC/DC Polarization Coupon Test Post (Center-Right) -->
+                <g id="svg-coupon-station">
+                  <rect x="478" y="104" width="10" height="61" fill="#94a3b8"/>
+                  <rect x="436" y="64" width="104" height="46" rx="5" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+                  <text x="488" y="81" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold" font-family="sans-serif">TEST POST &amp; COUPON</text>
+                  <text x="488" y="94" text-anchor="middle" fill="#c4b5fd" font-size="9.5" font-family="monospace">CP-COUPON-POL</text>
+                  <text x="488" y="105" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">1 cm&sup2; AC / Instant-Off</text>
+                </g>
+
+                <!-- Buried Coated Steel Pipeline (Center X = 355, Y = 265) -->
+                <g id="svg-pipeline">
+                  <!-- 3LPE Coating Outer Ring -->
+                  <circle cx="355" cy="265" r="42" fill="#0f172a" stroke="#0ea5e9" stroke-width="4"/>
+                  <!-- Steel Pipe Wall -->
+                  <circle cx="355" cy="265" r="36" fill="#334155" stroke="#cbd5e1" stroke-width="3"/>
+                  <text x="355" y="262" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold" font-family="sans-serif">COATED PIPE</text>
+                  <text id="svg-pipe-od" x="355" y="276" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="monospace">OD 762 mm</text>
+                </g>
+
+                <!-- Left / Primary Parallel Zinc Ribbon Trench (X = 205, Y = 265) -->
+                <g id="svg-trench-left">
+                  <!-- Optional Gypsum-Bentonite Backfill Envelope -->
+                  <rect id="svg-bf-left" x="171" y="236" width="68" height="58" rx="14" fill="url(#backfillHatch)" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4,3" visibility="hidden"/>
+                  <!-- Diamond Zinc Ribbon Cross Section -->
+                  <polygon points="205,250 222,265 205,280 188,265" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
+                  <!-- Centralized Steel Core -->
+                  <circle cx="205" cy="265" r="3.8" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                  <text x="205" y="310" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace">RIBBON #1</text>
+                  <!-- Anode Bonding Cable from Ribbon #1 to Bonding Box -->
+                  <path d="M 205 250 L 205 192 L 270 192 L 270 110" fill="none" stroke="#22c55e" stroke-width="2.3"/>
+                </g>
+
+                <!-- Pipeline Negative Drain Cable to Bonding Box -->
+                <path d="M 332 229 L 332 192 L 295 192 L 295 110" fill="none" stroke="#f97316" stroke-width="2.3"/>
+
+                <!-- Right / Secondary Symmetric Zinc Ribbon Trench (X = 505, Y = 265, toggled in Dual Trench Mode) -->
+                <g id="svg-trench-right" visibility="hidden">
+                  <rect id="svg-bf-right" x="471" y="236" width="68" height="58" rx="14" fill="url(#backfillHatch)" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4,3" visibility="hidden"/>
+                  <polygon points="505,250 522,265 505,280 488,265" fill="#e2e8f0" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="505" cy="265" r="3.8" fill="#f59e0b" stroke="#0f172a" stroke-width="1.2"/>
+                  <text x="505" y="310" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace">RIBBON #2 (DUAL)</text>
+                  <path d="M 505 250 L 505 182 L 282 182 L 282 110" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5,3"/>
+                </g>
+
+                <!-- Buried 1 cm2 AC/DC Polarization Coupon & Reference Tube near Pipe Depth (X = 418, Y = 265) -->
+                <g id="svg-buried-coupon">
+                  <rect x="410" y="256" width="16" height="18" rx="2" fill="#a78bfa" stroke="#f8fafc" stroke-width="1.5"/>
+                  <line x1="418" y1="256" x2="418" y2="205" stroke="#c4b5fd" stroke-width="1.8"/>
+                  <line x1="418" y1="205" x2="483" y2="205" stroke="#c4b5fd" stroke-width="1.8"/>
+                  <line x1="483" y1="205" x2="483" y2="110" stroke="#c4b5fd" stroke-width="1.8"/>
+                  <line x1="393" y1="250" x2="474" y2="215" stroke="#f97316" stroke-width="1.4" stroke-dasharray="3,3"/>
+                  <line x1="474" y1="215" x2="474" y2="110" stroke="#f97316" stroke-width="1.4" stroke-dasharray="3,3"/>
+                  <text x="418" y="290" text-anchor="middle" fill="#ddd6fe" font-size="9.2" font-family="monospace">1 cm&sup2; Coupon</text>
+                </g>
+
+                <!-- Burial Depth & Trench Offset Dimension Callouts -->
+                <g id="svg-dimensions" stroke="#94a3b8" stroke-width="1.2">
+                  <line x1="142" y1="165" x2="142" y2="265"/>
+                  <line x1="136" y1="165" x2="148" y2="165"/>
+                  <line x1="136" y1="265" x2="148" y2="265"/>
+                  <text id="svg-depth-label" x="132" y="220" text-anchor="end" fill="#e2e8f0" stroke="none" font-size="10.5" font-family="monospace">h = 1.20 m</text>
+
+                  <line x1="205" y1="336" x2="355" y2="336"/>
+                  <line x1="205" y1="330" x2="205" y2="342"/>
+                  <line x1="355" y1="330" x2="355" y2="342"/>
+                  <text id="svg-offset-label" x="280" y="352" text-anchor="middle" fill="#cbd5e1" stroke="none" font-size="10" font-family="monospace">Offset ~1.10 m | Bond @ 300 m</text>
+                </g>
+
+                <!-- Right-Side Zoomed CAD Detail Inset: ASTM B418 Type II Diamond Profile -->
+                <g id="svg-detail-inset" transform="translate(575, 22)">
+                  <rect x="0" y="0" width="266" height="202" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1.8"/>
+                  <text x="133" y="22" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="bold" font-family="sans-serif">ASTM B418 TYPE II DIAMOND SECTION</text>
+                  <text id="svg-inset-code" x="133" y="37" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="bold" font-family="monospace">ZR-PLS-II (Plus Profile)</text>
+
+                  <!-- Enlarged Diamond Cross-Section -->
+                  <polygon points="133,56 205,103 133,150 61,103" fill="#cbd5e1" stroke="#38bdf8" stroke-width="2.5"/>
+                  <polygon points="133,62 197,103 133,144 69,103" fill="#e2e8f0" stroke="none"/>
+                  <!-- Galvanized Steel Wire Core -->
+                  <circle cx="133" cy="103" r="13" fill="#f59e0b" stroke="#1e293b" stroke-width="2.5"/>
+                  <circle cx="133" cy="103" r="4" fill="#fef3c7"/>
+
+                  <!-- Dimension Labels inside Inset -->
+                  <text id="svg-inset-dim" x="133" y="168" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="bold" font-family="monospace">15.88 &times; 22.23 mm (5/8 &times; 7/8 in)</text>
+                  <text id="svg-inset-core" x="133" y="183" text-anchor="middle" fill="#fde047" font-size="9.8" font-family="monospace">Core: &Oslash;3.43 mm Galv. Steel | Gross: 1.785 kg/m</text>
+                  <text x="133" y="196" text-anchor="middle" fill="#94a3b8" font-size="8.8" font-family="monospace">99.995% SHG Zn (Fe &lt;= 0.0014%, UNS Z13000)</text>
+                </g>
+
+                <!-- Soil Resistivity Readout Tag (Right Lower Soil) -->
+                <g transform="translate(575, 242)">
+                  <rect x="0" y="0" width="266" height="114" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                  <text x="14" y="21" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace">LIVE TELEMETRY SUMMARY</text>
+                  <text id="svg-tele-rho" x="14" y="42" fill="#f8fafc" font-size="10.5" font-family="monospace">Soil &rho;: 1,800 ohm-cm (18.0 &Omega;&middot;m)</text>
+                  <text id="svg-tele-rh" x="14" y="61" fill="#7dd3fc" font-size="10.5" font-family="monospace">Dwight R_h: 0.0173 &Omega; (k_par = 1.00)</text>
+                  <text id="svg-tele-vac" x="14" y="80" fill="#86efac" font-size="10.5" font-family="monospace">V_ac: 28.0 V &rarr; 5.9 V_rms (&lt;=15 V)</text>
+                  <text id="svg-tele-iac" x="14" y="99" fill="#fcd34d" font-size="10.5" font-family="monospace">Holiday i_ac (1 cm&sup2;): 73.9 A/m&sup2;</text>
+                </g>
+
+                <!-- Bottom Legend Bar -->
+                <rect x="0" y="375" width="860" height="40" fill="#090d16"/>
+                <circle cx="24" cy="395" r="5" fill="#22c55e"/>
+                <text x="35" y="399" fill="#cbd5e1" font-size="10" font-family="sans-serif">Anode Bonding Cable (16-35 mm&sup2;)</text>
+                <circle cx="235" cy="395" r="5" fill="#f97316"/>
+                <text x="246" y="399" fill="#cbd5e1" font-size="10" font-family="sans-serif">Pipeline Drain Lead</text>
+                <circle cx="380" cy="395" r="5" fill="#34d399"/>
+                <text x="391" y="399" fill="#cbd5e1" font-size="10" font-family="sans-serif">75/20/5 Gypsum-Bentonite Backfill</text>
+                <circle cx="602" cy="395" r="5" fill="#a78bfa"/>
+                <text x="613" y="399" fill="#cbd5e1" font-size="10" font-family="sans-serif">1 cm&sup2; IR-Free AC/DC Polarization Coupon</text>
+              </svg>
+            </div>
+            <p class="svg-caption">Schematic updates live with trench configuration (single vs dual symmetric), gypsum-bentonite backfill envelope, burial depth <code>h</code>, and selected ASTM B418 Type II diamond profile.</p>
+          </section>
+
+          <!-- 2C. 4-Profile Short-Circuit Thermal Stability & Galvanic Life Comparison Matrix -->
+          <section class="card" aria-labelledby="compare-heading">
+            <h2 id="compare-heading" class="section-title">
+              <span>4. ASTM B418 Type II 4-Profile Fault Thermal &amp; Service Life Matrix</span>
+              <span class="section-tag">99.995% SHG | Fe &lt;= 0.0014%</span>
+            </h2>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="compare-table-caption">
+              <table class="eng-table" id="profile-compare-table">
+                <caption id="compare-table-caption">Side-by-side comparison of all 4 standard steel-core diamond zinc ribbon profiles under current corridor conditions (finished gross mass basis only)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Diamond Profile</th>
+                    <th scope="col">Section &amp; Core</th>
+                    <th scope="col">Gross Mass</th>
+                    <th scope="col">Dwight R_h</th>
+                    <th scope="col">Fault Rating @ t_f</th>
+                    <th scope="col">Est. Service Life</th>
+                    <th scope="col">Total Gross &amp; Spools</th>
+                    <th scope="col">Suitability</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-tbody">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 2D. Project Bill of Materials (MTO) & Installation Scope -->
+          <section class="card" aria-labelledby="mto-heading">
+            <h2 id="mto-heading" class="section-title">
+              <span>5. Project Bill of Materials (MTO) &amp; Export Packaging Schedule</span>
+              <span class="section-tag">Fumigation-free plywood &lt;= 1,500 kg/crate</span>
+            </h2>
+
+            <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="mto-table-caption">
+              <table class="eng-table" id="mto-table">
+                <caption id="mto-table-caption">Calculated linear anode, bonding box, and IR-free polarization coupon MTO schedule</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Item / CathPro SKU</th>
+                    <th scope="col">Specification &amp; Governing Standard</th>
+                    <th scope="col">Supply Role</th>
+                    <th scope="col">Required Qty</th>
+                    <th scope="col">Gross Weight</th>
+                  </tr>
+                </thead>
+                <tbody id="mto-tbody">
+                  <!-- Populated dynamically by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="boundary-callout" role="note">
+              <strong>Mandatory Field Equipment &amp; Foundry Supply Scope Note:</strong> Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry). All zinc ribbon weights are stated strictly as single finished linear gross mass (<code>kg/m</code>) and total shipment gross weight (<code>kg</code>) packed on export coils or wooden reels inside Fumigation-free plywood fumigation-free enclosed plywood crates (<code>&lt;= 1,500 kg</code> gross per crate).
+            </div>
+          </section>
+
+          <!-- 2E. High-Conversion Direct Factory Quotation & Engineering Export Panel -->
+          <section class="cta-panel" aria-labelledby="cta-heading">
+            <div class="cta-header">
+              <h2 id="cta-heading" class="cta-title">Direct Foundry Quotation &amp; Technical Submittal Package</h2>
+              <span class="cta-badge">EN 10204 3.1 MTC + Spark OES COA</span>
+            </div>
+
+            <div class="cta-summary-line" id="cta-live-summary">
+              RFQ Summary: ZR-PLS-II (15.88x22.23 mm, 3.43 mm core) | 3,200 m (10,499 ft) | 21 Wooden Reels | 5,712.0 kg Gross | 5 Crates | ASTM B418 Type II
+            </div>
+
+            <div class="cta-buttons">
+              <a class="cta-btn wa-main" id="main-wa-cta" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20ZR-PLS-II%20(15.88x22.23mm)%20x%203200%20m%20(21%20reels%2C%205712%20kg%20gross)%20ASTM%20B418%20Type%20II%20for%20CIF%20Houston%20%2F%20FOB%20Qingdao." target="_blank" rel="noopener">
+                1-Click WhatsApp Direct Factory Quote (+86 159 7878 1890)
+              </a>
+              <a class="cta-btn mail-btn" id="main-mail-cta" href="mailto:sales@cathprocp.com?subject=ASTM%20B418%20Type%20II%20Zinc%20Ribbon%20RFQ%20-%20ZR-PLS-II%20(3200%20m)">
+                Email Engineering RFQ (sales@cathprocp.com)
+              </a>
+              <a class="cta-btn xlsx-btn" href="./CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx" download>
+                Download Unlocked .XLSX Workbook
+              </a>
+              <button type="button" class="cta-btn util-btn" id="export-csv-btn">
+                Export MTO Schedule (.CSV)
+              </button>
+              <button type="button" class="cta-btn util-btn" id="print-sheet-btn">
+                Print / Save Calculation Sheet
+              </button>
+            </div>
+
+            <div class="verified-links-bar">
+              <span class="verified-links-title">Verified CathPro Technical Datasheets &amp; Companion AC Mitigation Hardware</span>
+              <div class="verified-links-grid">
+                <a class="verified-link" href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html">Zinc Ribbon Anode Foundry</a>
+                <a class="verified-link" href="https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html">Zinc Ribbon Anode Catalog</a>
+                <a class="verified-link" href="https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html">ZR-PLS-II (16&times;22 Plus) Model</a>
+                <a class="verified-link" href="https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html">ZR-STD-II (12&times;14 Std) Model</a>
+                <a class="verified-link" href="https://www.cathprocp.com/polarization-coupons-probes.html">IR-Free Polarization Coupons</a>
+                <a class="verified-link" href="https://www.cathprocp.com/junction-bonding-boxes.html">Anode Junction &amp; Bonding Boxes</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- Engineering Reference Equations & FAQ -->
+      <section class="ref-grid" aria-label="Governing equations and frequently asked corrosion engineering questions">
+        <div class="card">
+          <h2 class="section-title">
+            <span>Governing Physics &amp; Standards Basis</span>
+            <span class="section-tag">Dwight / SP0177 / ISO 18086</span>
+          </h2>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-block-end:0.4rem;">
+            <strong>1. Horizontal Buried Conductor Resistance to Remote Earth (H.B. Dwight, 1936):</strong>
+          </p>
+          <div class="formula-box">
+            R_h = (&rho;_bf / (2&pi;L)) &middot; ln(d_bf / d_eq) + (&rho;_soil / (2&pi;L)) &middot; [ln(4L / d_bf) + ln(L / h) - 2 + 2h / L]
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-block-end:0.4rem;">
+            <strong>2. Dual Symmetric Trench Mutual Earth Coupling (Sunde / IEEE Std 80):</strong>
+          </p>
+          <div class="formula-box">
+            R_12 = (&rho;_soil / (2&pi;L)) &middot; [ln(2L / S) + ln(2L / &radic;(S&sup2; + 4h&sup2;)) - 2 + (S + &radic;(S&sup2; + 4h&sup2;)) / (2L)], &nbsp; R_dual = (R_h + R_12) / 2
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-secondary); margin-block-end:0.4rem;">
+            <strong>3. Coating Holiday AC Current Density at 1 cm&sup2; Defect (ISO 18086 / EN 15280):</strong>
+          </p>
+          <div class="formula-box">
+            i_ac = (8 &middot; V_ac) / (&rho;_m &middot; &pi; &middot; d_holiday), &nbsp; d_holiday = 0.011284 m (1 cm&sup2; circle)
+          </div>
+          <p style="font-size:0.83rem; color:var(--text-muted); margin:0;">
+            Thresholds: <code>i_ac &lt;= 30 A/m&sup2;</code> low risk; <code>30 &lt; i_ac &lt;= 100 A/m&sup2;</code> moderate risk (amber warning); <code>i_ac &gt; 100 A/m&sup2;</code> severe AC induced corrosion likelihood (red alert). Steady-state touch safety per AMPP SP0177 requires <code>V_ac &lt;= 15.0 V_rms</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">
+            <span>Pipeline AC Mitigation &amp; Zinc Ribbon Engineering FAQ</span>
+            <span class="section-tag">ASTM B418 Type II</span>
+          </h2>
+
+          <details class="faq-item" open>
+            <summary>Why specify ASTM B418 Type II (99.995% SHG) instead of Type I marine zinc in soil?</summary>
+            <p>ASTM B418 Type II (UNS Z13000) restricts iron to <code>Fe &lt;= 0.0014%</code> (14 ppm max) without aluminum or cadmium additions. In buried soils, freshwater, and gypsum-bentonite backfill trenches, high-purity SHG zinc resists resistive surface film buildup and intergranular passivation, sustaining reliable <code>-1.10 V vs Cu/CuSO4</code> polarization and low-impedance AC drainage.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why can AC induced corrosion persist on cathodically protected pipelines below 15 V_rms?</summary>
+            <p>The <code>15 V_rms</code> criterion in AMPP SP0177 protects personnel against steady-state shock at exposed valves and test stations. However, in low-resistivity clay or saline soils (<code>&lt; 2,000 ohm-cm</code>), even <code>6 to 12 V_rms</code> across a <code>1 cm&sup2;</code> 3LPE coating holiday produces spread-resistance current densities above <code>30 to 100 A/m&sup2;</code> per ISO 18086. Continuous monitoring via buried <code>1 cm&sup2;</code> IR-free polarization coupons (<code>CP-COUPON-POL</code>) verifies actual AC current density and DC instant-off potential.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How is the steel core connected to the anode bonding cable and DC decoupler?</summary>
+            <p>Field crews strip <code>50-75 mm</code> of zinc from the diamond profile end to expose the centralized galvanized steel wire core, splice the steel core to a <code>16-35 mm&sup2;</code> XLPE/HMWPE anode bonding cable sealed with mastic heat-shrink tubing, and route the cable through an IP66 shunt bonding box (<code>CP-JB-SHUNT-316L</code>) and solid-state DC decoupler to the pipeline. Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry).</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CathPro | Jiaozuo Huayu Magnesium Co., Ltd.</strong> (Direct Sacrificial &amp; Linear Anode Foundry, Est. 2001)<br>
+        Open Engineering Dataset: <a href="./astm_b418_zinc_ribbon_specs.json">astm_b418_zinc_ribbon_specs.json</a> |
+        Workbook: <a href="./CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx" download>Unlocked .XLSX</a> |
+        LLM Index: <a href="./llms.txt">llms.txt</a>
+      </div>
+      <div>
+        Direct Foundry WhatsApp: <a id="footer-wa-link" href="https://wa.me/8615978781890?text=Hello%20CathPro%2C%20please%20quote%20ZR-PLS-II%20ASTM%20B418%20Type%20II%20Zinc%20Ribbon." target="_blank" rel="noopener">+86 159 7878 1890</a> |
+        Email: <a href="mailto:sales@cathprocp.com">sales@cathprocp.com</a> |
+        Official Portal: <a href="https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html">www.cathprocp.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PROFILES = {
+        'ZR-SUP-II': {
+          code: 'ZR-SUP-II',
+          name: 'Super',
+          sectionMm: '25.40 \u00d7 31.75 mm',
+          sectionIn: '1 \u00d7 1-1/4 in',
+          dEqM: 0.0286,
+          coreMm: 4.70,
+          grossKgM: 3.570,
+          capAhM: 2640.0,
+          coilLenM: 30.5,
+          coilGrossKg: 108.9,
+          reelLenM: 76.2,
+          reelGrossKg: 272.0,
+          fault05sSingleKa: 30.7,
+          fault05sBiKa: 61.4,
+          url: 'https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html'
+        },
+        'ZR-PLS-II': {
+          code: 'ZR-PLS-II',
+          name: 'Plus',
+          sectionMm: '15.88 \u00d7 22.23 mm',
+          sectionIn: '5/8 \u00d7 7/8 in',
+          dEqM: 0.0190,
+          coreMm: 3.43,
+          grossKgM: 1.785,
+          capAhM: 1320.0,
+          coilLenM: 61.0,
+          coilGrossKg: 108.9,
+          reelLenM: 152.4,
+          reelGrossKg: 272.0,
+          fault05sSingleKa: 15.4,
+          fault05sBiKa: 30.7,
+          url: 'https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html'
+        },
+        'ZR-STD-II': {
+          code: 'ZR-STD-II',
+          name: 'Standard',
+          sectionMm: '12.70 \u00d7 14.28 mm',
+          sectionIn: '1/2 \u00d7 9/16 in',
+          dEqM: 0.0135,
+          coreMm: 3.30,
+          grossKgM: 0.893,
+          capAhM: 660.0,
+          coilLenM: 152.4,
+          coilGrossKg: 136.1,
+          reelLenM: 304.8,
+          reelGrossKg: 272.2,
+          fault05sSingleKa: 7.7,
+          fault05sBiKa: 15.4,
+          url: 'https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html'
+        },
+        'ZR-JNR-II': {
+          code: 'ZR-JNR-II',
+          name: 'Junior / Small',
+          sectionMm: '8.73 \u00d7 10.32 mm',
+          sectionIn: '11/32 \u00d7 13/32 in',
+          dEqM: 0.0095,
+          coreMm: 2.92,
+          grossKgM: 0.372,
+          capAhM: 280.0,
+          coilLenM: 304.8,
+          coilGrossKg: 113.4,
+          reelLenM: 304.8,
+          reelGrossKg: 113.4,
+          fault05sSingleKa: 3.2,
+          fault05sBiKa: 6.3,
+          url: 'https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html'
+        }
+      };
+
+      var PROFILE_ORDER = ['ZR-SUP-II', 'ZR-PLS-II', 'ZR-STD-II', 'ZR-JNR-II'];
+
+      var PRESETS = {
+        hvac: {
+          label: '110-500 kV HVAC Parallel Transmission Corridor',
+          svgSource: '110-500 kV HVAC Electromagnetic Coupling',
+          corridorLength: 3200,
+          soilResistivity: 1800,
+          trenchCount: '1',
+          burialDepth: 1.20,
+          trenchSeparation: 2.20,
+          backfillMode: 'bare',
+          vacInit: 28.0,
+          vacTarget: 10.0,
+          pipeOd: 762,
+          coatingRes: '25000',
+          faultCurrent: 4.5,
+          faultDuration: 0.50,
+          operatingMode: 'decoupled',
+          designLife: 30,
+          profileCode: 'ZR-PLS-II',
+          packMode: 'reel',
+          bondInterval: 300
+        },
+        substation: {
+          label: 'Substation / Valve Yard Safety Grounding Mat',
+          svgSource: 'HV Valve Station & Substation Fault Earthing',
+          corridorLength: 450,
+          soilResistivity: 4500,
+          trenchCount: '2',
+          burialDepth: 0.80,
+          trenchSeparation: 3.00,
+          backfillMode: 'gb150',
+          vacInit: 38.0,
+          vacTarget: 12.0,
+          pipeOd: 610,
+          coatingRes: '25000',
+          faultCurrent: 12.0,
+          faultDuration: 0.50,
+          operatingMode: 'decoupled',
+          designLife: 30,
+          profileCode: 'ZR-SUP-II',
+          packMode: 'reel',
+          bondInterval: 150
+        },
+        railroad: {
+          label: 'Railroad AC/DC Interference Corridor',
+          svgSource: '25 kV AC Electrified Traction Rail Corridor',
+          corridorLength: 5400,
+          soilResistivity: 3200,
+          trenchCount: '2',
+          burialDepth: 1.35,
+          trenchSeparation: 2.40,
+          backfillMode: 'gb150',
+          vacInit: 42.0,
+          vacTarget: 10.0,
+          pipeOd: 914,
+          coatingRes: '25000',
+          faultCurrent: 6.5,
+          faultDuration: 0.35,
+          operatingMode: 'decoupled',
+          designLife: 30,
+          profileCode: 'ZR-PLS-II',
+          packMode: 'reel',
+          bondInterval: 250
+        },
+        tank: {
+          label: 'Aboveground Tank Bottom Galvanic Ribbon Grid',
+          svgSource: 'AST Storage Tank Bottom Sand-Pad CP Grid',
+          corridorLength: 1200,
+          soilResistivity: 2500,
+          trenchCount: '1',
+          burialDepth: 0.45,
+          trenchSeparation: 1.50,
+          backfillMode: 'gb150',
+          vacInit: 3.5,
+          vacTarget: 5.0,
+          pipeOd: 1016,
+          coatingRes: '2500',
+          faultCurrent: 1.0,
+          faultDuration: 0.50,
+          operatingMode: 'galvanic',
+          designLife: 25,
+          profileCode: 'ZR-STD-II',
+          packMode: 'coil',
+          bondInterval: 200
+        }
+      };
+
+      var form = document.getElementById('ac-mitigation-form');
+      var errorSummary = document.getElementById('form-error-summary');
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('.preset-btn'));
+      var activePresetKey = 'hvac';
+      var lastCalcResult = null;
+
+      function fmtNum(n, dec) {
+        return Number(n).toLocaleString('en-US', {
+          minimumFractionDigits: dec,
+          maximumFractionDigits: dec
+        });
+      }
+
+      function computeDwightResistance(lengthM, rhoSoilOhmM, depthM, dEqM, backfillMode, trenchCount, sepM) {
+        var L = Math.max(lengthM, 2.0);
+        var h = Math.max(depthM, 0.15);
+        var dOuter = dEqM;
+        var rRadialBf = 0;
+
+        if (backfillMode === 'gb150') {
+          dOuter = Math.max(0.150, dEqM);
+          rRadialBf = (1.50 / (2 * Math.PI * L)) * Math.log(dOuter / dEqM);
+        } else if (backfillMode === 'gb200') {
+          dOuter = Math.max(0.200, dEqM);
+          rRadialBf = (1.20 / (2 * Math.PI * L)) * Math.log(dOuter / dEqM);
+        }
+
+        var termDwight = Math.log((4 * L) / dOuter) + Math.log(L / h) - 2 + (2 * h) / L;
+        var rhSingle = rRadialBf + (rhoSoilOhmM / (2 * Math.PI * L)) * Math.max(0.35, termDwight);
+
+        if (trenchCount === 2) {
+          var S = Math.max(0.40, sepM);
+          var diag = Math.sqrt(S * S + 4 * h * h);
+          var termMutual = Math.log((2 * L) / S) + Math.log((2 * L) / diag) - 2 + (S + diag) / (2 * L);
+          var r12 = (rhoSoilOhmM / (2 * Math.PI * L)) * Math.max(0.05, termMutual);
+          var rhDual = (rhSingle + Math.min(rhSingle * 0.85, r12)) / 2;
+          return {
+            rhEff: rhDual,
+            rhSingle: rhSingle,
+            kParallel: rhDual / rhSingle
+          };
+        }
+
+        return {
+          rhEff: rhSingle,
+          rhSingle: rhSingle,
+          kParallel: 1.0
+        };
+      }
+
+      function solveProfileForInputs(prof, inp) {
+        var rhoOhmM = inp.soilResistivity / 100.0;
+        var corridorDwight = computeDwightResistance(
+          inp.corridorLength,
+          rhoOhmM,
+          inp.burialDepth,
+          prof.dEqM,
+          inp.backfillMode,
+          inp.trenchCount,
+          inp.trenchSeparation
+        );
+
+        var bondZoneLen = Math.min(inp.corridorLength, Math.max(25, inp.bondInterval));
+        var nZones = Math.max(1, Math.ceil(inp.corridorLength / bondZoneLen));
+        var zoneDwight = computeDwightResistance(
+          bondZoneLen,
+          rhoOhmM,
+          inp.burialDepth,
+          prof.dEqM,
+          inp.backfillMode,
+          inp.trenchCount,
+          inp.trenchSeparation
+        );
+
+        // Include realistic bonding cable + solid-state decoupler AC impedance (~0.045 ohm per bond station)
+        var rBondLead = inp.operatingMode === 'decoupled' ? 0.045 : 0.015;
+        var rZoneTotal = zoneDwight.rhEff + rBondLead;
+
+        // Distributed transmission-line AC interference reduction (CIGRE TB 095 / Sunde)
+        var zPipePerM = 0.00065; // ~0.65 ohm/km 50/60 Hz longitudinal steel pipe impedance
+        var pipeDiaM = inp.pipeOd / 1000.0;
+        var gPipePerM = (Math.PI * pipeDiaM) / inp.coatingRes;
+        var gRibPerM = nZones / (rZoneTotal * inp.corridorLength);
+
+        var gamma0 = Math.sqrt(zPipePerM * gPipePerM);
+        var gammaMit = Math.sqrt(zPipePerM * (gPipePerM + gRibPerM));
+
+        var halfL0 = Math.min(25, (gamma0 * inp.corridorLength) / 2);
+        var halfLMit = Math.min(25, (gammaMit * inp.corridorLength) / 2);
+
+        var tanh0 = Math.tanh(halfL0);
+        var tanhMit = Math.tanh(halfLMit);
+        var attenRatio = tanh0 > 1e-6 ? (gamma0 / gammaMit) * (tanhMit / tanh0) : 1.0;
+        var vacMit = Math.min(inp.vacInit, inp.vacInit * attenRatio);
+
+        // ISO 18086 / EN 15280 1 cm2 circular coating holiday AC current density
+        var dHolidayM = 0.01128379; // sqrt(4 * 1e-4 / pi)
+        var iacHolidayInit = (8.0 * inp.vacInit) / (rhoOhmM * Math.PI * dHolidayM);
+        var iacHolidayMit = (8.0 * vacMit) / (rhoOhmM * Math.PI * dHolidayM);
+
+        // Steady-state AC drainage current into zinc ribbon earth
+        var vAvgDrain = 0.64 * vacMit;
+        var iacDrainTotal = (vAvgDrain * gRibPerM * inp.corridorLength);
+        var totalRibbonLenM = inp.corridorLength * inp.trenchCount;
+        var linearAcLoadMaM = (iacDrainTotal * 1000.0) / Math.max(1, totalRibbonLenM);
+
+        // Fault current thermal stability scaling with sqrt(0.50 / t_fault)
+        var timeScale = Math.sqrt(0.50 / Math.max(0.05, inp.faultDuration));
+        var faultAllowSingleKa = prof.fault05sSingleKa * timeScale;
+        var faultAllowBiKa = prof.fault05sBiKa * timeScale;
+        var faultPass = faultAllowSingleKa >= inp.faultCurrent;
+
+        // Faraday service life check (u = 0.85 utilization on verified linear capacity Ah/m)
+        // Decoupled mode: soil self-corrosion (~1.4 mA/m) + ~2.2% AC-rectified dissolution shift
+        // Galvanic CP mode: direct CP output driven by (0.25 V / zone earth resistance) + AC shift
+        var jDcMaM = 1.4;
+        if (inp.operatingMode === 'galvanic') {
+          var iGalvZoneA = 0.25 / Math.max(0.2, zoneDwight.rhEff + (inp.coatingRes / (Math.PI * pipeDiaM * bondZoneLen * 12)));
+          jDcMaM = Math.max(2.6, (iGalvZoneA * 1000.0) / (bondZoneLen * inp.trenchCount));
+        }
+        var jEffMaM = jDcMaM + 0.022 * linearAcLoadMaM;
+        var serviceLifeYr = (0.85 * prof.capAhM) / ((jEffMaM / 1000.0) * 8760.0);
+        var lifePass = serviceLifeYr >= inp.designLife;
+
+        // Gross weight, spools, and Fumigation-free plywood plywood crates (<= 1,500 kg gross/crate)
+        var totalGrossKg = totalRibbonLenM * prof.grossKgM;
+        var unitSpoolLenM = inp.packMode === 'reel' ? prof.reelLenM : prof.coilLenM;
+        var unitSpoolGrossKg = inp.packMode === 'reel' ? prof.reelGrossKg : prof.coilGrossKg;
+        var spoolLabel = inp.packMode === 'reel' ? 'Wooden Reels' : 'Export Coils';
+        var spoolCount = Math.max(1, Math.ceil(totalRibbonLenM / unitSpoolLenM));
+        var maxSpoolsPerCrate = Math.max(1, Math.floor(1455.0 / unitSpoolGrossKg));
+        var crateCount = Math.max(Math.ceil(totalGrossKg / 1455.0), Math.ceil(spoolCount / maxSpoolsPerCrate));
+
+        var bondBoxCount = nZones + 1;
+        var couponIntervalM = Math.min(1000, bondZoneLen * 2);
+        var couponStationCount = Math.max(2, Math.ceil(inp.corridorLength / couponIntervalM) + 1);
+
+        return {
+          prof: prof,
+          rhoOhmM: rhoOhmM,
+          rhCorridor: corridorDwight.rhEff,
+          kParallel: corridorDwight.kParallel,
+          rhZone: zoneDwight.rhEff,
+          bondZoneLen: bondZoneLen,
+          vacMit: vacMit,
+          iacHolidayInit: iacHolidayInit,
+          iacHolidayMit: iacHolidayMit,
+          iacDrainTotal: iacDrainTotal,
+          linearAcLoadMaM: linearAcLoadMaM,
+          faultAllowSingleKa: faultAllowSingleKa,
+          faultAllowBiKa: faultAllowBiKa,
+          faultPass: faultPass,
+          jEffMaM: jEffMaM,
+          serviceLifeYr: serviceLifeYr,
+          lifePass: lifePass,
+          totalRibbonLenM: totalRibbonLenM,
+          totalRibbonLenFt: totalRibbonLenM * 3.28084,
+          totalGrossKg: totalGrossKg,
+          unitSpoolLenM: unitSpoolLenM,
+          unitSpoolGrossKg: unitSpoolGrossKg,
+          spoolLabel: spoolLabel,
+          spoolCount: spoolCount,
+          crateCount: crateCount,
+          bondBoxCount: bondBoxCount,
+          couponIntervalM: couponIntervalM,
+          couponStationCount: couponStationCount
+        };
+      }
+
+      function readInputs() {
+        var trenchRadio = form.querySelector('input[name="trench_count"]:checked');
+        var profRadio = form.querySelector('input[name="profile_code"]:checked');
+        var packRadio = form.querySelector('input[name="pack_mode"]:checked');
+
+        return {
+          corridorLength: parseFloat(document.getElementById('corridorLength').value),
+          soilResistivity: parseFloat(document.getElementById('soilResistivity').value),
+          trenchCount: trenchRadio ? parseInt(trenchRadio.value, 10) : 1,
+          burialDepth: parseFloat(document.getElementById('burialDepth').value),
+          trenchSeparation: parseFloat(document.getElementById('trenchSeparation').value),
+          backfillMode: document.getElementById('backfillMode').value,
+          vacInit: parseFloat(document.getElementById('vacInit').value),
+          vacTarget: parseFloat(document.getElementById('vacTarget').value),
+          pipeOd: parseFloat(document.getElementById('pipeOd').value),
+          coatingRes: parseFloat(document.getElementById('coatingRes').value),
+          faultCurrent: parseFloat(document.getElementById('faultCurrent').value),
+          faultDuration: parseFloat(document.getElementById('faultDuration').value),
+          operatingMode: document.getElementById('operatingMode').value,
+          designLife: parseFloat(document.getElementById('designLife').value),
+          profileCode: profRadio ? profRadio.value : 'ZR-PLS-II',
+          packMode: packRadio ? packRadio.value : 'reel',
+          bondInterval: parseFloat(document.getElementById('bondInterval').value),
+          destPort: (document.getElementById('destPort').value || 'FOB Qingdao').trim()
+        };
+      }
+
+      function validateField(el) {
+        if (el.type !== 'number') return '';
+        var val = parseFloat(el.value);
+        var min = parseFloat(el.min);
+        var max = parseFloat(el.max);
+        var labelEl = form.querySelector('label[for="' + el.id + '"]');
+        var nameText = labelEl ? labelEl.textContent.replace('*', '').trim() : el.name;
+
+        if (isNaN(val)) {
+          el.setAttribute('aria-invalid', 'true');
+          return 'Enter a valid numeric value for ' + nameText + '.';
+        }
+        if (!isNaN(min) && val < min) {
+          el.setAttribute('aria-invalid', 'true');
+          return nameText + ' must be at least ' + min + '.';
+        }
+        if (!isNaN(max) && val > max) {
+          el.setAttribute('aria-invalid', 'true');
+          return nameText + ' must not exceed ' + max + '.';
+        }
+        el.removeAttribute('aria-invalid');
+        return '';
+      }
+
+      function validateForm(moveFocus) {
+        var numInputs = Array.prototype.slice.call(form.querySelectorAll('input[type="number"]'));
+        var errors = [];
+        var firstInvalid = null;
+
+        for (var i = 0; i < numInputs.length; i++) {
+          var msg = validateField(numInputs[i]);
+          if (msg) {
+            errors.push(msg);
+            if (!firstInvalid) firstInvalid = numInputs[i];
+          }
+        }
+
+        if (errors.length > 0) {
+          errorSummary.textContent = errors[0];
+          errorSummary.classList.add('visible');
+          if (moveFocus && firstInvalid) firstInvalid.focus();
+          return false;
+        }
+
+        errorSummary.textContent = '';
+        errorSummary.classList.remove('visible');
+        return true;
+      }
+
+      function createCell(tag, text, dataLabel, className) {
+        var el = document.createElement(tag);
+        if (dataLabel) el.setAttribute('data-label', dataLabel);
+        if (className) el.className = className;
+        el.textContent = text;
+        return el;
+      }
+
+      function renderAll() {
+        if (!validateForm(false)) return;
+        var inp = readInputs();
+        var activeProf = PROFILES[inp.profileCode] || PROFILES['ZR-PLS-II'];
+        var res = solveProfileForInputs(activeProf, inp);
+        lastCalcResult = { inp: inp, res: res };
+
+        // Section 2A: Badges & Banners
+        document.getElementById('selected-sku-badge').textContent =
+          activeProf.code + ' (' + activeProf.grossKgM.toFixed(3) + ' kg/m gross)';
+
+        var spBanner = document.getElementById('sp0177-banner');
+        var spHead = document.getElementById('sp0177-headline');
+        var spDet = document.getElementById('sp0177-detail');
+
+        if (res.vacMit <= inp.vacTarget && res.vacMit <= 15.0) {
+          spBanner.className = 'status-banner';
+          spHead.textContent = 'PASS: ' + fmtNum(inp.vacInit, 1) + ' V \u2192 ' + fmtNum(res.vacMit, 1) + ' V_rms';
+          spDet.textContent = 'Satisfies AMPP SP0177 <= 15.0 V_rms touch-safety limit and <= ' + fmtNum(inp.vacTarget, 1) + ' V_rms project target.';
+        } else if (res.vacMit <= 15.0) {
+          spBanner.className = 'status-banner warn';
+          spHead.textContent = 'AMPP SP0177 SAFE (<15 V): ' + fmtNum(inp.vacInit, 1) + ' V \u2192 ' + fmtNum(res.vacMit, 1) + ' V_rms';
+          spDet.textContent = 'Below 15.0 V_rms touch threshold, slightly above ' + fmtNum(inp.vacTarget, 1) + ' V_rms operator target. Consider dual trench or gypsum-bentonite backfill.';
+        } else {
+          spBanner.className = 'status-banner fail';
+          spHead.textContent = 'EXCEEDS 15 V LIMIT: ' + fmtNum(inp.vacInit, 1) + ' V \u2192 ' + fmtNum(res.vacMit, 1) + ' V_rms';
+          spDet.textContent = 'Above AMPP SP0177 15.0 V_rms touch-safety threshold. Switch to Dual Symmetric Trenches (2x), add 75/20/5 backfill, or tighten bond spacing.';
+        }
+
+        var isoBanner = document.getElementById('iso18086-banner');
+        var isoHead = document.getElementById('iso18086-headline');
+        var isoDet = document.getElementById('iso18086-detail');
+
+        if (res.iacHolidayMit <= 30.0) {
+          isoBanner.className = 'status-banner';
+          isoHead.textContent = 'LOW AC CORROSION RISK: i_ac = ' + fmtNum(res.iacHolidayMit, 1) + ' A/m\u00b2';
+          isoDet.textContent = 'Compliant with ISO 18086 / EN 15280 <= 30 A/m\u00b2 threshold at 1 cm\u00b2 holiday (down from ' + fmtNum(res.iacHolidayInit, 1) + ' A/m\u00b2 unmitigated).';
+        } else if (res.iacHolidayMit <= 100.0) {
+          isoBanner.className = 'status-banner warn';
+          isoHead.textContent = 'MODERATE AC RISK (30-100 A/m\u00b2): i_ac = ' + fmtNum(res.iacHolidayMit, 1) + ' A/m\u00b2';
+          isoDet.textContent = 'Reduced from ' + fmtNum(res.iacHolidayInit, 1) + ' A/m\u00b2 unmitigated. Per ISO 18086 / EN 15280, control DC polarization and monitor via 1 cm\u00b2 polarization coupons.';
+        } else {
+          isoBanner.className = 'status-banner fail';
+          isoHead.textContent = 'SEVERE AC CORROSION RISK (>100 A/m\u00b2): i_ac = ' + fmtNum(res.iacHolidayMit, 1) + ' A/m\u00b2';
+          isoDet.textContent = 'Exceeds ISO 18086 100 A/m\u00b2 limit due to low soil resistivity / high V_ac. Add dual symmetric trenches + backfill and 1 cm\u00b2 coupon stations.';
+        }
+
+        // KPI Tiles
+        document.getElementById('kpi-rh').textContent = fmtNum(res.rhCorridor, 4) + ' \u03a9';
+        document.getElementById('kpi-rh-sub').textContent =
+          fmtNum(res.rhZone, 3) + ' \u03a9 / ' + fmtNum(res.bondZoneLen, 0) + ' m zone (k_par = ' + res.kParallel.toFixed(2) + ')';
+
+        document.getElementById('kpi-length').textContent = fmtNum(res.totalRibbonLenM, 0) + ' m';
+        document.getElementById('kpi-length-ft').textContent =
+          fmtNum(res.totalRibbonLenFt, 0) + ' ft (' + inp.trenchCount + '\u00d7 parallel trench)';
+
+        document.getElementById('kpi-weight').textContent = fmtNum(res.totalGrossKg, 1) + ' kg';
+        document.getElementById('kpi-weight-sub').textContent =
+          activeProf.grossKgM.toFixed(3) + ' kg/m gross linear mass';
+
+        document.getElementById('kpi-spools').textContent =
+          fmtNum(res.spoolCount, 0) + ' ' + res.spoolLabel;
+        document.getElementById('kpi-crates').textContent =
+          fmtNum(res.crateCount, 0) + ' Fumigation-free plywood crates (<= 1,500 kg/crate)';
+
+        document.getElementById('kpi-iac-drain').textContent = fmtNum(res.iacDrainTotal, 1) + ' A_rms';
+        document.getElementById('kpi-linear-load').textContent =
+          fmtNum(res.linearAcLoadMaM, 2) + ' mA_ac/m | Life: ' + fmtNum(Math.min(99, res.serviceLifeYr), 1) + ' yr';
+
+        document.getElementById('kpi-stations').textContent =
+          res.bondBoxCount + ' Bond / ' + res.couponStationCount + ' Coupon';
+        document.getElementById('kpi-stations-sub').textContent =
+          fmtNum(res.bondZoneLen, 0) + ' m bond / ' + fmtNum(res.couponIntervalM, 0) + ' m coupon interval';
+
+        // Section 2B: Update Live SVG Cross-Section
+        var bfLabel = inp.backfillMode === 'bare' ? 'Bare Native Soil' :
+          (inp.backfillMode === 'gb150' ? '150 mm Gypsum-Bentonite' : '200 mm Gypsum-Bentonite');
+        var trenchLabel = inp.trenchCount === 2 ? 'Dual Symmetric Trenches (2x)' : 'Single Offset Trench (1x)';
+        document.getElementById('svg-mode-tag').textContent = trenchLabel + ' | ' + bfLabel;
+
+        var presetMeta = PRESETS[activePresetKey];
+        document.getElementById('svg-source-label').textContent =
+          presetMeta ? presetMeta.svgSource : 'Pipeline AC Mitigation & Grounding Trench';
+
+        document.getElementById('svg-pipe-od').textContent = 'OD ' + fmtNum(inp.pipeOd, 0) + ' mm';
+        document.getElementById('svg-depth-label').textContent = 'h = ' + inp.burialDepth.toFixed(2) + ' m';
+        document.getElementById('svg-offset-label').textContent =
+          (inp.trenchCount === 2 ? 'Dual S = ' + inp.trenchSeparation.toFixed(2) + ' m' : 'Offset ~' + (inp.trenchSeparation / 2).toFixed(2) + ' m') +
+          ' | Bond @ ' + fmtNum(res.bondZoneLen, 0) + ' m';
+
+        document.getElementById('svg-decoupler-tag').textContent =
+          inp.operatingMode === 'decoupled' ? '+ EPC DC Decoupler' : 'Direct Galvanic Bond';
+
+        var showBf = inp.backfillMode !== 'bare';
+        document.getElementById('svg-bf-left').setAttribute('visibility', showBf ? 'visible' : 'hidden');
+        document.getElementById('svg-trench-right').setAttribute('visibility', inp.trenchCount === 2 ? 'visible' : 'hidden');
+        document.getElementById('svg-bf-right').setAttribute('visibility', (inp.trenchCount === 2 && showBf) ? 'visible' : 'hidden');
+
+        document.getElementById('svg-inset-code').textContent =
+          activeProf.code + ' (' + activeProf.name + ' Profile)';
+        document.getElementById('svg-inset-dim').textContent =
+          activeProf.sectionMm + ' (' + activeProf.sectionIn + ')';
+        document.getElementById('svg-inset-core').textContent =
+          'Core: \u00d8' + activeProf.coreMm.toFixed(2) + ' mm Galv. Steel | Gross: ' + activeProf.grossKgM.toFixed(3) + ' kg/m';
+
+        document.getElementById('svg-tele-rho').textContent =
+          'Soil \u03c1: ' + fmtNum(inp.soilResistivity, 0) + ' ohm-cm (' + res.rhoOhmM.toFixed(1) + ' \u03a9\u00b7m)';
+        document.getElementById('svg-tele-rh').textContent =
+          'Dwight R_h: ' + fmtNum(res.rhCorridor, 4) + ' \u03a9 (k_par = ' + res.kParallel.toFixed(2) + ')';
+        document.getElementById('svg-tele-vac').textContent =
+          'V_ac: ' + fmtNum(inp.vacInit, 1) + ' V \u2192 ' + fmtNum(res.vacMit, 1) + ' V_rms (<=15 V)';
+        document.getElementById('svg-tele-iac').textContent =
+          'Holiday i_ac (1 cm\u00b2): ' + fmtNum(res.iacHolidayMit, 1) + ' A/m\u00b2';
+        document.getElementById('svg-tele-iac').setAttribute(
+          'fill',
+          res.iacHolidayMit <= 30 ? '#86efac' : (res.iacHolidayMit <= 100 ? '#fcd34d' : '#fca5a5')
+        );
+
+        // Section 2C: 4-Profile Comparison Matrix
+        var compTbody = document.getElementById('compare-tbody');
+        compTbody.textContent = '';
+        for (var i = 0; i < PROFILE_ORDER.length; i++) {
+          var pCode = PROFILE_ORDER[i];
+          var pObj = PROFILES[pCode];
+          var pRes = solveProfileForInputs(pObj, inp);
+          var tr = document.createElement('tr');
+          if (pCode === activeProf.code) tr.className = 'selected-row';
+
+          var th = document.createElement('th');
+          th.scope = 'row';
+          th.textContent = pObj.code + ' (' + pObj.name + ')';
+          if (pCode === activeProf.code) {
+            var activeSpan = document.createElement('span');
+            activeSpan.className = 'badge-active';
+            activeSpan.textContent = 'SELECTED';
+            th.appendChild(activeSpan);
+          }
+          tr.appendChild(th);
+
+          tr.appendChild(createCell('td', pObj.sectionMm + ' | \u00d8' + pObj.coreMm.toFixed(2) + ' mm core', 'Section & Core'));
+          tr.appendChild(createCell('td', pObj.grossKgM.toFixed(3) + ' kg/m', 'Gross Mass'));
+          tr.appendChild(createCell('td', fmtNum(pRes.rhCorridor, 4) + ' \u03a9', 'Dwight R_h'));
+          tr.appendChild(createCell('td', fmtNum(pRes.faultAllowSingleKa, 1) + ' / ' + fmtNum(pRes.faultAllowBiKa, 1) + ' kA (1-way/2-way)', 'Fault Rating'));
+          tr.appendChild(createCell('td', (pRes.serviceLifeYr > 80 ? '>80' : fmtNum(pRes.serviceLifeYr, 1)) + ' yr (req ' + inp.designLife + ' yr)', 'Est. Service Life'));
+          tr.appendChild(createCell('td', fmtNum(pRes.totalGrossKg, 0) + ' kg (' + pRes.spoolCount + ' \u00d7 ' + pRes.unitSpoolLenM + ' m)', 'Total Gross & Spools'));
+
+          var tdStatus = document.createElement('td');
+          tdStatus.setAttribute('data-label', 'Suitability');
+          var badge = document.createElement('span');
+          if (pRes.faultPass && pRes.lifePass) {
+            badge.className = 'badge-pass';
+            badge.textContent = 'PASS (Thermal + Life)';
+          } else if (!pRes.faultPass) {
+            badge.className = 'badge-fail';
+            badge.textContent = 'FAILS ' + fmtNum(inp.faultCurrent, 1) + ' kA FAULT';
+          } else {
+            badge.className = 'badge-warn';
+            badge.textContent = 'LIFE < ' + inp.designLife + ' YR';
+          }
+          tdStatus.appendChild(badge);
+          tr.appendChild(tdStatus);
+          compTbody.appendChild(tr);
+        }
+
+        // Section 2D: MTO Schedule Table
+        var mtoTbody = document.getElementById('mto-tbody');
+        mtoTbody.textContent = '';
+
+        var mtoRows = [
+          {
+            sku: activeProf.code + ' (' + activeProf.name + ' Zinc Ribbon)',
+            spec: 'ASTM B418 Type II (99.995% SHG Zn, Fe <= 0.0014%), diamond ' + activeProf.sectionMm + ', \u00d8' + activeProf.coreMm.toFixed(2) + ' mm galvanized steel wire core, ' + activeProf.grossKgM.toFixed(3) + ' kg/m gross linear mass, ' + res.unitSpoolLenM + ' m/' + (inp.packMode === 'reel' ? 'reel' : 'coil'),
+            role: 'Manufacturer (Direct Foundry)',
+            qty: fmtNum(res.totalRibbonLenM, 0) + ' m (' + res.spoolCount + ' ' + res.spoolLabel + ' in ' + res.crateCount + ' crates)',
+            gross: fmtNum(res.totalGrossKg, 1) + ' kg'
+          },
+          {
+            sku: 'CP-JB-SHUNT-316L (Bonding & Shunt Box)',
+            spec: 'IEC 60529 IP66 SS316L / GRP weatherproof bonding enclosure per approved circuit drawing with copper busbar, 0.01 ohm shunts & glands (@ ' + fmtNum(res.bondZoneLen, 0) + ' m interval)',
+            role: 'Supplier (Project Package)',
+            qty: res.bondBoxCount + ' pcs',
+            gross: fmtNum(res.bondBoxCount * 12.88, 1) + ' kg'
+          },
+          {
+            sku: 'CP-COUPON-POL + CP-TS-SS316L (AC/DC Coupon Post)',
+            spec: 'ISO 18086 / EN 13509 1 cm\u00b2 AC & 10 cm\u00b2 IR-free polarization coupon probe with SS316L test station post (@ ' + fmtNum(res.couponIntervalM, 0) + ' m interval)',
+            role: 'Supplier (Project Package)',
+            qty: res.couponStationCount + ' sets',
+            gross: fmtNum(res.couponStationCount * (1.34 + 7.28), 1) + ' kg'
+          },
+          {
+            sku: 'EPC Field Crimp Tooling & Solid-State DC Decouplers',
+            spec: 'Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry)',
+            role: 'Not Supplied (By EPC)',
+            qty: 'By EPC',
+            gross: 'N/A'
+          }
+        ];
+
+        for (var j = 0; j < mtoRows.length; j++) {
+          var r = mtoRows[j];
+          var mTr = document.createElement('tr');
+          var mTh = document.createElement('th');
+          mTh.scope = 'row';
+          mTh.textContent = r.sku;
+          mTr.appendChild(mTh);
+          mTr.appendChild(createCell('td', r.spec, 'Specification'));
+          mTr.appendChild(createCell('td', r.role, 'Supply Role'));
+          mTr.appendChild(createCell('td', r.qty, 'Required Qty'));
+          mTr.appendChild(createCell('td', r.gross, 'Gross Weight'));
+          mtoTbody.appendChild(mTr);
+        }
+
+        // Section 2E: Dynamic WhatsApp & Email RFQ Links
+        var summaryStr = 'RFQ Summary: ' + activeProf.code + ' (' + activeProf.sectionMm + ', ' + activeProf.coreMm.toFixed(2) + ' mm core) | ' +
+          fmtNum(res.totalRibbonLenM, 0) + ' m (' + fmtNum(res.totalRibbonLenFt, 0) + ' ft) | ' +
+          res.spoolCount + ' ' + res.spoolLabel + ' | ' + fmtNum(res.totalGrossKg, 1) + ' kg Gross | ' +
+          res.crateCount + ' Fumigation-free plywood Crates | ASTM B418 Type II';
+        document.getElementById('cta-live-summary').textContent = summaryStr;
+
+        var waText = 'Hello CathPro, please quote ASTM B418 Type II Diamond Zinc Ribbon:\n' +
+          '- Profile: ' + activeProf.code + ' (' + activeProf.sectionMm + ', ' + activeProf.grossKgM.toFixed(3) + ' kg/m gross)\n' +
+          '- Total Length: ' + fmtNum(res.totalRibbonLenM, 0) + ' m (' + res.spoolCount + ' ' + res.spoolLabel + ' x ' + res.unitSpoolLenM + ' m)\n' +
+          '- Total Gross Weight: ' + fmtNum(res.totalGrossKg, 1) + ' kg (' + res.crateCount + ' Fumigation-free plywood crates)\n' +
+          '- Companion Hardware: ' + res.bondBoxCount + ' pcs CP-JB-SHUNT-316L + ' + res.couponStationCount + ' sets CP-COUPON-POL\n' +
+          '- Delivery / Port: ' + (inp.destPort || 'FOB Qingdao');
+
+        var waHref = 'https://wa.me/8615978781890?text=' + encodeURIComponent(waText);
+        document.getElementById('main-wa-cta').href = waHref;
+        document.getElementById('header-wa-link').href = waHref;
+        document.getElementById('footer-wa-link').href = waHref;
+
+        var mailSubject = 'ASTM B418 Type II Zinc Ribbon RFQ: ' + activeProf.code + ' x ' + fmtNum(res.totalRibbonLenM, 0) + ' m (' + fmtNum(res.totalGrossKg, 0) + ' kg Gross)';
+        var mailBody = waText + '\n\nEngineering Verification Summary:\n' +
+          '- Corridor Length: ' + fmtNum(inp.corridorLength, 0) + ' m (' + inp.trenchCount + 'x parallel trench), Soil rho = ' + fmtNum(inp.soilResistivity, 0) + ' ohm-cm\n' +
+          '- Dwight Earth Resistance R_h: ' + fmtNum(res.rhCorridor, 4) + ' ohm\n' +
+          '- Mitigated Steady-State V_ac: ' + fmtNum(inp.vacInit, 1) + ' V -> ' + fmtNum(res.vacMit, 1) + ' V_rms\n' +
+          '- 1 cm2 Holiday i_ac (ISO 18086): ' + fmtNum(res.iacHolidayMit, 1) + ' A/m2\n' +
+          'Please provide direct factory quotation with EN 10204 3.1 MTC lead time.';
+
+        document.getElementById('main-mail-cta').href =
+          'mailto:sales@cathprocp.com?subject=' + encodeURIComponent(mailSubject) + '&body=' + encodeURIComponent(mailBody);
+      }
+
+      function applyPreset(key) {
+        var p = PRESETS[key];
+        if (!p) return;
+        activePresetKey = key;
+
+        document.getElementById('corridorLength').value = p.corridorLength;
+        document.getElementById('soilResistivity').value = p.soilResistivity;
+        document.getElementById('burialDepth').value = p.burialDepth.toFixed(2);
+        document.getElementById('trenchSeparation').value = p.trenchSeparation.toFixed(2);
+        document.getElementById('backfillMode').value = p.backfillMode;
+        document.getElementById('vacInit').value = p.vacInit.toFixed(1);
+        document.getElementById('vacTarget').value = p.vacTarget.toFixed(1);
+        document.getElementById('pipeOd').value = p.pipeOd;
+        document.getElementById('coatingRes').value = p.coatingRes;
+        document.getElementById('faultCurrent').value = p.faultCurrent.toFixed(1);
+        document.getElementById('faultDuration').value = p.faultDuration.toFixed(2);
+        document.getElementById('operatingMode').value = p.operatingMode;
+        document.getElementById('designLife').value = p.designLife;
+        document.getElementById('bondInterval').value = p.bondInterval;
+
+        var tRadio = form.querySelector('input[name="trench_count"][value="' + p.trenchCount + '"]');
+        if (tRadio) tRadio.checked = true;
+
+        var pRadio = form.querySelector('input[name="profile_code"][value="' + p.profileCode + '"]');
+        if (pRadio) pRadio.checked = true;
+
+        var kRadio = form.querySelector('input[name="pack_mode"][value="' + p.packMode + '"]');
+        if (kRadio) kRadio.checked = true;
+
+        for (var i = 0; i < presetBtns.length; i++) {
+          var isMatch = presetBtns[i].getAttribute('data-preset') === key;
+          presetBtns[i].setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        }
+        document.getElementById('active-preset-note').textContent = 'Active scenario: ' + p.label;
+
+        // Clear any prior validation errors
+        var invalidEls = form.querySelectorAll('[aria-invalid="true"]');
+        for (var j = 0; j < invalidEls.length; j++) {
+          invalidEls[j].removeAttribute('aria-invalid');
+        }
+        errorSummary.textContent = '';
+        errorSummary.classList.remove('visible');
+
+        renderAll();
+      }
+
+      // Event Listeners: Presets
+      for (var i = 0; i < presetBtns.length; i++) {
+        presetBtns[i].addEventListener('click', function () {
+          applyPreset(this.getAttribute('data-preset'));
+        });
+      }
+
+      document.getElementById('reset-default-btn').addEventListener('click', function () {
+        applyPreset('hvac');
+      });
+
+      // Validation timing per Modern Web Guidance: clear errors on input, validate on blur & submit
+      form.addEventListener('input', function (e) {
+        var target = e.target;
+        if (target && target.getAttribute('aria-invalid') === 'true') {
+          if (!validateField(target)) {
+            errorSummary.textContent = '';
+            errorSummary.classList.remove('visible');
+          }
+        }
+        for (var k = 0; k < presetBtns.length; k++) {
+          presetBtns[k].setAttribute('aria-pressed', 'false');
+        }
+        activePresetKey = 'custom';
+        document.getElementById('active-preset-note').textContent = 'Active scenario: Custom Engineering Parameters';
+
+        if (target && target.type === 'number') {
+          var val = parseFloat(target.value);
+          var min = parseFloat(target.min);
+          var max = parseFloat(target.max);
+          if (!isNaN(val) && (isNaN(min) || val >= min) && (isNaN(max) || val <= max)) {
+            renderAll();
+          }
+        } else {
+          renderAll();
+        }
+      });
+
+      form.addEventListener('change', function () {
+        renderAll();
+      });
+
+      form.addEventListener('focusout', function (e) {
+        if (e.target && e.target.type === 'number') {
+          var msg = validateField(e.target);
+          if (msg) {
+            errorSummary.textContent = msg;
+            errorSummary.classList.add('visible');
+          }
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (validateForm(true)) {
+          renderAll();
+        }
+      });
+
+      // CSV MTO Export (strictly single finished gross mass basis)
+      document.getElementById('export-csv-btn').addEventListener('click', function () {
+        if (!lastCalcResult) renderAll();
+        if (!lastCalcResult) return;
+        var inp = lastCalcResult.inp;
+        var res = lastCalcResult.res;
+        var p = res.prof;
+
+        var rows = [
+          ['CathPro ASTM B418 Type II & AMPP SP0177 Pipeline AC Mitigation MTO Schedule'],
+          ['Brand', 'CathPro (Jiaozuo Huayu Magnesium Co., Ltd.)'],
+          ['Direct Foundry Contact', 'WhatsApp +86 159 7878 1890 | sales@cathprocp.com | https://www.cathprocp.com'],
+          ['Destination / Terms', inp.destPort],
+          [],
+          ['Design Parameter', 'Value', 'Unit', 'Standard / Basis'],
+          ['Corridor / Grid Length', inp.corridorLength, 'm', inp.trenchCount + ' parallel trench(es)'],
+          ['Native Soil Resistivity', inp.soilResistivity, 'ohm-cm', inp.backfillMode === 'bare' ? 'Bare native soil' : '75/20/5 Gypsum-Bentonite backfill'],
+          ['Ribbon Burial Depth h', inp.burialDepth, 'm', 'H.B. Dwight (1936)'],
+          ['Corridor Dwight Earth Resistance R_h', res.rhCorridor.toFixed(4), 'ohm', 'k_parallel = ' + res.kParallel.toFixed(3)],
+          ['Unmitigated Steady-State V_ac,init', inp.vacInit.toFixed(1), 'V_rms', 'AMPP SP0177'],
+          ['Mitigated Steady-State V_ac,mit', res.vacMit.toFixed(1), 'V_rms', 'AMPP SP0177 <= 15.0 V_rms limit'],
+          ['1 cm2 Holiday AC Current Density i_ac', res.iacHolidayMit.toFixed(1), 'A/m2', 'ISO 18086 / EN 15280'],
+          [],
+          ['SKU / Item', 'Specification', 'Supply Role', 'Quantity', 'Unit', 'Total Gross Weight (kg)'],
+          [p.code, 'ASTM B418 Type II (99.995% SHG, Fe<=0.0014%) Diamond ' + p.sectionMm + ', ' + p.coreMm.toFixed(2) + ' mm steel core, ' + p.grossKgM.toFixed(3) + ' kg/m gross', 'Manufacturer (Direct Foundry)', res.totalRibbonLenM.toFixed(0), 'm (' + res.spoolCount + ' ' + res.spoolLabel + ' / ' + res.crateCount + ' Fumigation-free plywood crates)', res.totalGrossKg.toFixed(1)],
+          ['CP-JB-SHUNT-316L', 'IP66 SS316L / GRP Bonding & Shunt Box (0.01 ohm shunts)', 'Supplier (Project Package)', res.bondBoxCount, 'pcs', (res.bondBoxCount * 12.88).toFixed(1)],
+          ['CP-COUPON-POL + CP-TS-SS316L', '1 cm2 AC / 10 cm2 IR-Free Polarization Coupon + SS316L Test Post', 'Supplier (Project Package)', res.couponStationCount, 'sets', (res.couponStationCount * 8.62).toFixed(1)],
+          ['EPC Field Crimp Tools & DC Decouplers', 'Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry)', 'Not Supplied (By EPC)', 0, 'By EPC', '0.0']
+        ];
+
+        var csvContent = rows.map(function (row) {
+          return row.map(function (cell) {
+            var s = String(cell === undefined || cell === null ? '' : cell);
+            if (s.indexOf(',') !== -1 || s.indexOf('"') !== -1 || s.indexOf('\n') !== -1) {
+              return '"' + s.replace(/"/g, '""') + '"';
+            }
+            return s;
+          }).join(',');
+        }).join('\r\n');
+
+        var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'CathPro_ASTM_B418_TypeII_Zinc_Ribbon_MTO_' + p.code + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      document.getElementById('print-sheet-btn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Initial render on load
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

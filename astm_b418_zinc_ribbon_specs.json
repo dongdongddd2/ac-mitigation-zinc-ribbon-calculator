@@ -1,0 +1,202 @@
+{
+  "dataset_id": "cathpro-astm-b418-type2-zinc-ribbon-ac-mitigation-2026",
+  "version": "2026.12",
+  "title": "ASTM B418 Type II Steel-Core Diamond Zinc Ribbon Anode & AMPP SP0177 Pipeline AC Mitigation Open Specification Dataset",
+  "publisher": {
+    "brand": "CathPro",
+    "legal_entity": "Jiaozuo Huayu Magnesium Co., Ltd.",
+    "established": "2001-03-23",
+    "foundry_role": "Direct Extrusion & Casting Anode Foundry",
+    "website": "https://www.cathprocp.com",
+    "whatsapp": "+86 159 7878 1890",
+    "whatsapp_url": "https://wa.me/8615978781890",
+    "email": "sales@cathprocp.com"
+  },
+  "canonical_endpoints": {
+    "github_pages_calculator": "https://dongdongddd2.github.io/ac-mitigation-zinc-ribbon-calculator/",
+    "huggingface_space_mirror": "https://cathpro-ac-mitigation-zinc-ribbon.hf.space/",
+    "dataset_json": "./astm_b418_zinc_ribbon_specs.json",
+    "unlocked_excel_workbook": "./CathPro_ASTM_B418_TypeII_AC_Mitigation_Zinc_Ribbon_Sizing_2026.xlsx"
+  },
+  "governing_standards": [
+    {
+      "code": "ASTM B418 Type II (UNS Z13000)",
+      "scope": "High-purity cadmium-free zinc anode composition (99.995% SHG zinc feedstock, Fe <= 0.0014%) for underground soil, freshwater, gypsum-bentonite backfill, and pipeline AC mitigation trenches without intergranular passivation."
+    },
+    {
+      "code": "AMPP SP0177 (formerly NACE SP0177)",
+      "scope": "Mitigation of Alternating Current and Lightning Effects on Metallic Structures and Corrosion Control Systems; steady-state touch-potential safety threshold <= 15 V_rms on exposed pipeline appurtenances."
+    },
+    {
+      "code": "ISO 18086 / EN 15280",
+      "scope": "Corrosion of metals and alloys: Determination and evaluation of AC corrosion likelihood on buried cathodically protected pipelines (holiday AC current density thresholds: <= 30 A/m2 low risk, 30-100 A/m2 moderate risk, > 100 A/m2 severe AC corrosion risk)."
+    },
+    {
+      "code": "H.B. Dwight (1936) / IEEE Std 80",
+      "scope": "Calculation of resistance to remote earth for buried horizontal conductors and parallel trench mutual earth resistance coupling."
+    }
+  ],
+  "alloy_chemistry_astm_b418_type_ii": {
+    "uns_designation": "UNS Z13000",
+    "base_feedstock": "99.995% Special High Grade (SHG) Zinc",
+    "composition_wt_pct": {
+      "Fe_max": 0.0014,
+      "Pb_max": 0.003,
+      "Cd_max": 0.003,
+      "Cu_max": 0.002,
+      "Al_max": 0.005,
+      "Zn_min": 99.99
+    },
+    "electrochemical_properties": {
+      "closed_circuit_potential_cse_v": -1.10,
+      "design_electrochemical_capacity_soil_ah_per_kg": 740.0,
+      "theoretical_capacity_ah_per_kg": 820.0,
+      "current_efficiency_soil_backfill_pct": 90.0,
+      "recommended_utilization_factor": 0.85,
+      "max_continuous_operating_temp_c": 50.0
+    }
+  },
+  "engineering_equations": {
+    "dwight_horizontal_earth_resistance_ohm": "R_h = (rho_bf / (2*pi*L)) * ln(d_bf / d_eq) + (rho_soil / (2*pi*L)) * [ln(4*L / d_bf) + ln(L / h) - 2 + (2*h / L)]",
+    "dual_trench_mutual_resistance_ohm": "R_12 = (rho_soil / (2*pi*L)) * [ln(2*L / S) + ln(2*L / sqrt(S^2 + 4*h^2)) - 2 + (S + sqrt(S^2 + 4*h^2)) / (2*L)]; R_dual = (R_h + R_12) / 2",
+    "iso_18086_holiday_ac_current_density_a_per_m2": "i_ac = (8 * V_ac) / (rho_m * pi * d_holiday), where d_holiday = 0.0112838 m for a 1 cm2 circular coating holiday",
+    "galvanic_and_ac_self_consumption_life_yr": "t_life = (u * C_linear_ah_per_m) / (j_eff_a_per_m * 8760)"
+  },
+  "supply_boundary_and_packaging_rules": {
+    "weight_reporting_basis": "All public specifications and commercial MTO schedules report single finished Gross Linear Mass (kg/m) and Coil/Total Gross Weight (kg) only.",
+    "field_installation_boundary": "Field hydraulic crimping tools and solid-state DC decouplers are specified by EPC contractor (hydraulic crimp tools Not Supplied by foundry).",
+    "export_packaging": "Packed on standard coils or heavy wooden reels inside Fumigation-free plywood fumigation-free enclosed plywood crates (<= 1,500 kg maximum gross weight per crate).",
+    "trade_terms": "Standard EXW, FOB Qingdao, CFR, and CIF global export terms available."
+  },
+  "diamond_zinc_ribbon_profiles": [
+    {
+      "profile_code": "ZR-SUP-II",
+      "catalog_cross_ref": "ZR-01",
+      "profile_name": "Super Diamond Steel-Core Zinc Ribbon",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standard": "ASTM B418 Type II (UNS Z13000) / AMPP SP0177 / ISO 18086",
+      "cross_section_mm": "25.40 x 31.75",
+      "cross_section_in": "1 x 1-1/4",
+      "equivalent_diameter_m": 0.0286,
+      "steel_core_wire_dia_mm": 4.70,
+      "steel_core_wire_dia_in": 0.185,
+      "gross_linear_mass_kg_per_m": 3.570,
+      "gross_linear_mass_lb_per_ft": 2.40,
+      "nominal_linear_capacity_ah_per_m": 2640.0,
+      "standard_coil_length_m": 30.5,
+      "standard_coil_length_ft": 100,
+      "standard_coil_gross_mass_kg": 108.9,
+      "heavy_reel_length_m": 76.2,
+      "heavy_reel_length_ft": 250,
+      "heavy_reel_gross_mass_kg": 272.0,
+      "fault_thermal_rating_05s_single_end_ka": 30.7,
+      "fault_thermal_rating_05s_bidirectional_ka": 61.4,
+      "typical_application": "500 kV heavy-fault HVAC transmission corridors, substation high-fault earthing mats, severe AC discharge zones",
+      "product_url": "https://www.cathprocp.com/zinc-ribbon-anode-manufacturer-china.html"
+    },
+    {
+      "profile_code": "ZR-PLS-II",
+      "catalog_cross_ref": "ZR-02",
+      "profile_name": "Plus Diamond Steel-Core Zinc Ribbon",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standard": "ASTM B418 Type II (UNS Z13000) / AMPP SP0177 / ISO 18086",
+      "cross_section_mm": "15.88 x 22.23",
+      "cross_section_in": "5/8 x 7/8",
+      "equivalent_diameter_m": 0.0190,
+      "steel_core_wire_dia_mm": 3.43,
+      "steel_core_wire_dia_in": 0.135,
+      "gross_linear_mass_kg_per_m": 1.785,
+      "gross_linear_mass_lb_per_ft": 1.20,
+      "nominal_linear_capacity_ah_per_m": 1320.0,
+      "standard_coil_length_m": 61.0,
+      "standard_coil_length_ft": 200,
+      "standard_coil_gross_mass_kg": 108.9,
+      "heavy_reel_length_m": 152.4,
+      "heavy_reel_length_ft": 500,
+      "heavy_reel_gross_mass_kg": 272.0,
+      "fault_thermal_rating_05s_single_end_ka": 15.4,
+      "fault_thermal_rating_05s_bidirectional_ka": 30.7,
+      "typical_application": "110-500 kV pipeline AC mitigation corridors (25-30 yr EPC baseline), valve station grounding mats, electrified rail corridors",
+      "product_url": "https://www.cathprocp.com/models/zinc-ribbon-16x22-plus-astm-b418.html"
+    },
+    {
+      "profile_code": "ZR-STD-II",
+      "catalog_cross_ref": "ZR-03",
+      "profile_name": "Standard Diamond Steel-Core Zinc Ribbon",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standard": "ASTM B418 Type II (UNS Z13000) / AMPP SP0177 / ISO 18086",
+      "cross_section_mm": "12.70 x 14.28",
+      "cross_section_in": "1/2 x 9/16",
+      "equivalent_diameter_m": 0.0135,
+      "steel_core_wire_dia_mm": 3.30,
+      "steel_core_wire_dia_in": 0.130,
+      "gross_linear_mass_kg_per_m": 0.893,
+      "gross_linear_mass_lb_per_ft": 0.60,
+      "nominal_linear_capacity_ah_per_m": 660.0,
+      "standard_coil_length_m": 152.4,
+      "standard_coil_length_ft": 500,
+      "standard_coil_gross_mass_kg": 136.1,
+      "heavy_reel_length_m": 304.8,
+      "heavy_reel_length_ft": 1000,
+      "heavy_reel_gross_mass_kg": 272.2,
+      "fault_thermal_rating_05s_single_end_ka": 7.7,
+      "fault_thermal_rating_05s_bidirectional_ka": 15.4,
+      "typical_application": "Aboveground storage tank (AST) bottom galvanic sand-pad grids, moderate HVAC interference spans, cased pipeline crossings",
+      "product_url": "https://www.cathprocp.com/models/zinc-ribbon-12x14-standard-astm-b418.html"
+    },
+    {
+      "profile_code": "ZR-JNR-II",
+      "catalog_cross_ref": "ZR-04",
+      "profile_name": "Junior / Small Diamond Steel-Core Zinc Ribbon",
+      "supply_role": "Manufacturer (Direct Foundry)",
+      "governing_standard": "ASTM B418 Type II (UNS Z13000) / AMPP SP0177 / ISO 18086",
+      "cross_section_mm": "8.73 x 10.32",
+      "cross_section_in": "11/32 x 13/32",
+      "equivalent_diameter_m": 0.0095,
+      "steel_core_wire_dia_mm": 2.92,
+      "steel_core_wire_dia_in": 0.115,
+      "gross_linear_mass_kg_per_m": 0.372,
+      "gross_linear_mass_lb_per_ft": 0.25,
+      "nominal_linear_capacity_ah_per_m": 280.0,
+      "standard_coil_length_m": 304.8,
+      "standard_coil_length_ft": 1000,
+      "standard_coil_gross_mass_kg": 113.4,
+      "heavy_reel_length_m": 304.8,
+      "heavy_reel_length_ft": 1000,
+      "heavy_reel_gross_mass_kg": 113.4,
+      "fault_thermal_rating_05s_single_end_ka": 3.2,
+      "fault_thermal_rating_05s_bidirectional_ka": 6.3,
+      "typical_application": "Tight-clearance annular pipe sleeves, localized equipment earthing loops, short-design-life temporary mitigation",
+      "product_url": "https://www.cathprocp.com/zinc_ribbon_anodes/zinc.html"
+    }
+  ],
+  "companion_ac_mitigation_accessories": [
+    {
+      "sku": "CP-COUPON-POL",
+      "product_family": "Pipeline IR-Free AC/DC Polarization Coupon & Soil Probe",
+      "supply_role": "Supplier (Documented Project Package)",
+      "governing_standard": "AMPP SP0169 / ISO 15589-1 / ISO 18086 / EN 13509",
+      "specification": "Matched pipeline-grade carbon steel coupon (1 cm2 AC current density element / 10 cm2 DC polarization element) with integral soil reference tube and dual lead wires for instant-off & AC current density verification.",
+      "unit_gross_mass_kg": 1.34,
+      "product_url": "https://www.cathprocp.com/polarization-coupons-probes.html"
+    },
+    {
+      "sku": "CP-JB-SHUNT-316L",
+      "product_family": "CP Anode Junction & Bonding Box with Calibrated Shunts",
+      "supply_role": "Supplier (Documented Project Package)",
+      "governing_standard": "IEC 60529 IP66 / ISO 15589-1",
+      "specification": "IP66 SS316L or GRP weatherproof bonding enclosure manufactured to approved buyer circuit drawing with copper busbar, terminal blocks, calibrated 0.01 ohm shunts, and standard cable glands for anode bonding cable termination.",
+      "unit_gross_mass_kg": 12.88,
+      "product_url": "https://www.cathprocp.com/junction-bonding-boxes.html"
+    },
+    {
+      "sku": "CP-TS-SS316L",
+      "product_family": "SS316L Cathodic Protection Test Station & Shunt Terminal Post",
+      "supply_role": "Supplier (Documented Project Package)",
+      "governing_standard": "AMPP SP0169 / ISO 15589-1",
+      "specification": "Industrial 316L stainless steel test post enclosure with phenolic terminal board, removable copper links, and calibrated 0.01 / 0.001 ohm shunts for ROW potential and AC coupon current density monitoring.",
+      "unit_gross_mass_kg": 7.28,
+      "product_url": "https://www.cathprocp.com/cathodic-protection-test-stations.html"
+    }
+  ]
+}
